@@ -36,14 +36,12 @@ public class Move {
         return powerPoints;
     }
 
-    public int setPowerPoints(int powerPoints) {
+    public void setPowerPoints(int powerPoints) {
         if (powerPoints < 0) {
-            return this.powerPoints = 0;
+            this.powerPoints = 0;
+        } else {
+            this.powerPoints = Math.min(powerPoints, maxPowerPoints);
         }
-        if (powerPoints <= maxPowerPoints) {
-            return this.powerPoints = powerPoints;
-        }
-        return this.powerPoints = maxPowerPoints;
     }
 
     public int getMaxPowerPoints() {
@@ -57,14 +55,10 @@ public class Move {
     public boolean incrementPpUpCounter() {
         if (ppUpCounter < PP_MAX) {
             ppUpCounter++;
-            maxPowerPoints +=  info.getPowerPoints() / 5;
+            maxPowerPoints += info.getPowerPoints() / 5;
             return true;
         }
         return false;
-    }
-
-    public boolean isPpMaxed() {
-        return ppUpCounter == PP_MAX;
     }
 
     public boolean setPpToMax() {

@@ -9,10 +9,10 @@ public class Effectiveness {
     public record EffectModifier(MoveEffect moveEffect, float modifier) {}
 
     public static EffectModifier getEffectModifier(Move move, Monster monster) {
-        MoveEffect firstTypeEffect = getMoveEffect(move.getType(), monster.getFirstType());
+        MoveEffect firstTypeEffect = getMoveEffect(move.getType(), monster.getTyping().firstType());
 
-        if (monster.getSecondType() != null) {
-            MoveEffect secondTypeEffect = getMoveEffect(move.getType(), monster.getSecondType());
+        if (monster.getTyping().secondType() != null) {
+            MoveEffect secondTypeEffect = getMoveEffect(move.getType(), monster.getTyping().secondType());
 
             if (isIneffective(firstTypeEffect, secondTypeEffect)) {
                 return new EffectModifier(MoveEffect.NO_EFFECT, MoveEffect.NO_EFFECT.modifier);

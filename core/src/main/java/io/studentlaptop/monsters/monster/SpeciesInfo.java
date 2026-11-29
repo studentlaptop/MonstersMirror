@@ -12,7 +12,7 @@ public enum SpeciesInfo {
             .baseAttack(49)
             .baseDefense(49)
             .baseSpeed(45)
-            .baseSpecial(65)
+            .baseSpecialAttack(65)
     ) {
         @Override
         public SpeciesInfo getEvolution(Monster monster) {
@@ -25,7 +25,7 @@ public enum SpeciesInfo {
             .baseAttack(62)
             .baseDefense(63)
             .baseSpeed(60)
-            .baseSpecial(80)
+            .baseSpecialAttack(80)
     ) {
         @Override
         public SpeciesInfo getEvolution(Monster monster) {
@@ -38,7 +38,7 @@ public enum SpeciesInfo {
             .baseAttack(82)
             .baseDefense(83)
             .baseSpeed(80)
-            .baseSpecial(100)
+            .baseSpecialAttack(100)
     ),
     CHARMANDER(new Builder()
             .typing(Type.FIRE)
@@ -46,7 +46,7 @@ public enum SpeciesInfo {
             .baseAttack(52)
             .baseDefense(43)
             .baseSpeed(65)
-            .baseSpecial(50)
+            .baseSpecialAttack(50)
     ) {
         @Override
         public SpeciesInfo getEvolution(Monster monster) {
@@ -59,7 +59,7 @@ public enum SpeciesInfo {
             .baseAttack(64)
             .baseDefense(58)
             .baseSpeed(80)
-            .baseSpecial(65)
+            .baseSpecialAttack(65)
     ) {
         @Override
         public SpeciesInfo getEvolution(Monster monster) {
@@ -72,7 +72,7 @@ public enum SpeciesInfo {
             .baseAttack(84)
             .baseDefense(78)
             .baseSpeed(100)
-            .baseSpecial(85)
+            .baseSpecialAttack(85)
     ),
     SQUIRTLE(new Builder()
             .typing(Type.WATER)
@@ -80,7 +80,7 @@ public enum SpeciesInfo {
             .baseAttack(48)
             .baseDefense(65)
             .baseSpeed(43)
-            .baseSpecial(50)
+            .baseSpecialAttack(50)
     ) {
         @Override
         public SpeciesInfo getEvolution(Monster monster) {
@@ -93,7 +93,7 @@ public enum SpeciesInfo {
             .baseAttack(63)
             .baseDefense(80)
             .baseSpeed(58)
-            .baseSpecial(65)
+            .baseSpecialAttack(65)
     ) {
         @Override
         public SpeciesInfo getEvolution(Monster monster) {
@@ -106,7 +106,7 @@ public enum SpeciesInfo {
             .baseAttack(83)
             .baseDefense(100)
             .baseSpeed(78)
-            .baseSpecial(85)
+            .baseSpecialAttack(85)
     ),
     CATERPIE(new Builder()
             .typing(Type.BUG)
@@ -114,7 +114,7 @@ public enum SpeciesInfo {
             .baseAttack(30)
             .baseDefense(35)
             .baseSpeed(45)
-            .baseSpecial(20)
+            .baseSpecialAttack(20)
     ),
     METAPOD(new Builder()
             .typing(Type.BUG)
@@ -122,7 +122,7 @@ public enum SpeciesInfo {
             .baseAttack(20)
             .baseDefense(55)
             .baseSpeed(30)
-            .baseSpecial(25)
+            .baseSpecialAttack(25)
     ),
     BUTTERFREE(new Builder()
             .typing(Type.BUG, Type.FLYING)
@@ -130,7 +130,7 @@ public enum SpeciesInfo {
             .baseAttack(45)
             .baseDefense(50)
             .baseSpeed(70)
-            .baseSpecial(80)
+            .baseSpecialAttack(80)
     ),
     WEEDLE(new Builder()
             .typing(Type.BUG, Type.POISON)
@@ -138,7 +138,7 @@ public enum SpeciesInfo {
             .baseAttack(35)
             .baseDefense(30)
             .baseSpeed(50)
-            .baseSpecial(20)
+            .baseSpecialAttack(20)
     ),
     KAKUNA(new Builder()
             .typing(Type.BUG, Type.POISON)
@@ -146,7 +146,7 @@ public enum SpeciesInfo {
             .baseAttack(25)
             .baseDefense(50)
             .baseSpeed(35)
-            .baseSpecial(25)
+            .baseSpecialAttack(25)
     ),
     BEEDRILL(new Builder()
             .typing(Type.BUG, Type.POISON)
@@ -154,7 +154,7 @@ public enum SpeciesInfo {
             .baseAttack(80)
             .baseDefense(40)
             .baseSpeed(75)
-            .baseSpecial(45)
+            .baseSpecialAttack(45)
     ),
     PIDGEY(new Builder()
             .typing(Type.NORMAL, Type.FLYING)
@@ -162,7 +162,7 @@ public enum SpeciesInfo {
             .baseAttack(45)
             .baseDefense(40)
             .baseSpeed(56)
-            .baseSpecial(35)
+            .baseSpecialAttack(35)
     ),
     PIDGEOTTO(new Builder()
             .typing(Type.NORMAL, Type.FLYING)
@@ -170,7 +170,7 @@ public enum SpeciesInfo {
             .baseAttack(60)
             .baseDefense(55)
             .baseSpeed(71)
-            .baseSpecial(50)
+            .baseSpecialAttack(50)
     ),
     PIDGEOT(new Builder()
             .typing(Type.NORMAL, Type.FLYING)
@@ -178,7 +178,7 @@ public enum SpeciesInfo {
             .baseAttack(80)
             .baseDefense(75)
             .baseSpeed(91)
-            .baseSpecial(70)
+            .baseSpecialAttack(70)
     ),
     RATTATA(new Builder()
             .typing(Type.NORMAL)
@@ -186,7 +186,7 @@ public enum SpeciesInfo {
             .baseAttack(56)
             .baseDefense(35)
             .baseSpeed(72)
-            .baseSpecial(25)
+            .baseSpecialAttack(25)
     ),
     RATICATE(new Builder()
             .typing(Type.NORMAL)
@@ -194,7 +194,7 @@ public enum SpeciesInfo {
             .baseAttack(81)
             .baseDefense(60)
             .baseSpeed(97)
-            .baseSpecial(50)
+            .baseSpecialAttack(50)
     ),
     SPEAROW(new Builder()
             .typing(Type.NORMAL, Type.FLYING)
@@ -202,7 +202,7 @@ public enum SpeciesInfo {
             .baseAttack(60)
             .baseDefense(30)
             .baseSpeed(70)
-            .baseSpecial(31)
+            .baseSpecialAttack(31)
 
     ),
     FEAROW(new Builder()
@@ -211,7 +211,7 @@ public enum SpeciesInfo {
             .baseAttack(90)
             .baseDefense(65)
             .baseSpeed(100)
-            .baseSpecial(61)
+            .baseSpecialAttack(61)
     ),
     EKANS(new Builder()
             .typing(Type.POISON)
@@ -219,7 +219,7 @@ public enum SpeciesInfo {
             .baseAttack(60)
             .baseDefense(44)
             .baseSpeed(55)
-            .baseSpecial(40)
+            .baseSpecialAttack(40)
     ),
     ARBOK(new Builder()
             .typing(Type.POISON)
@@ -227,7 +227,7 @@ public enum SpeciesInfo {
             .baseAttack(85)
             .baseDefense(69)
             .baseSpeed(80)
-            .baseSpecial(65)
+            .baseSpecialAttack(65)
     ),
     PIKACHU(new Builder()
             .typing(Type.ELECTRIC)
@@ -235,7 +235,7 @@ public enum SpeciesInfo {
             .baseAttack(55)
             .baseDefense(30)
             .baseSpeed(90)
-            .baseSpecial(50)
+            .baseSpecialAttack(50)
     ),
     RAICHU(new Builder()
             .typing(Type.ELECTRIC)
@@ -243,7 +243,7 @@ public enum SpeciesInfo {
             .baseAttack(90)
             .baseDefense(55)
             .baseSpeed(100)
-            .baseSpecial(90)
+            .baseSpecialAttack(90)
     ),
     SANDSHREW(new Builder()
             .typing(Type.GROUND)
@@ -682,8 +682,12 @@ public enum SpeciesInfo {
         return info.getOrDefault(Info.BASE_SPEED, 1);
     }
 
-    public int getBaseSpecial() {
-        return info.getOrDefault(Info.BASE_SPECIAL, 1);
+    public int getBaseSpecialAttack() {
+        return info.getOrDefault(Info.BASE_SPECIAL_ATTACK, 1);
+    }
+
+    public int getBaseSpecialDefense() {
+        return info.getOrDefault(Info.BASE_SPECIAL_DEFENSE, 1);
     }
 
     public SpeciesInfo getEvolution(Monster monster) {
@@ -729,8 +733,13 @@ public enum SpeciesInfo {
             return this;
         }
 
-        private Builder baseSpecial(Integer special) {
-            this.info.put(Info.BASE_SPECIAL, special);
+        private Builder baseSpecialAttack(Integer specialAttack) {
+            this.info.put(Info.BASE_SPECIAL_ATTACK, specialAttack);
+            return this;
+        }
+
+        private Builder baseSpecialDefense(Integer specialDefense) {
+            this.info.put(Info.BASE_SPECIAL_DEFENSE, specialDefense);
             return this;
         }
     }
@@ -741,6 +750,7 @@ public enum SpeciesInfo {
         BASE_ATTACK,
         BASE_DEFENSE,
         BASE_SPEED,
-        BASE_SPECIAL,
+        BASE_SPECIAL_ATTACK,
+        BASE_SPECIAL_DEFENSE,
     }
 }

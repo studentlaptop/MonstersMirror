@@ -2,45 +2,43 @@ package io.studentlaptop.monsters.monster;
 
 import io.studentlaptop.monsters.item.ItemInfo;
 import io.studentlaptop.monsters.monster.moveset.Moveset;
+import io.studentlaptop.monsters.monster.stats.BattleStats;
+import io.studentlaptop.monsters.monster.stats.Stats;
 import io.studentlaptop.monsters.monster.status.Status;
 
+import java.util.EnumMap;
 import java.util.random.RandomGenerator;
+
+import static io.studentlaptop.monsters.monster.stats.BattleStats.*;
 
 public class Monster {
     private String name;
-    private int health;
-    private int attack;
-    private int defense;
     private final Moveset moveset;
-    private int special;
     private int level;
     private int dv;
     private Status status;
-    private int speed;
     private Typing typing;
     private int dexNum;
     private SpeciesInfo species;
     private int friendship;
     private ItemInfo item;
 
+    private final Stats stats;
+
     public Monster(SpeciesInfo species) {
+        this.species = species;
+        this.stats = new Stats(this);
         this.name = species.toString();
         this.typing = species.getTyping();
-        this.moveset = new Moveset(); // TODO: instantiate with first learnable move via MoveSet.Builder
+        this.moveset = new Moveset(/*species, level*/); // TODO: instantiate with first learnable move via MoveSet.Builder
         this.dexNum = species.getDexNum();
-        this.health = species.getBaseHealth();
-        this.attack = species.getBaseAttack();
-        this.defense = species.getBaseDefense();
-        this.speed = species.getBaseSpeed();
-        this.special = species.getBaseSpecial();
-        this.species = species;
         this.level = 1;
         status = null;
         item = null;
         friendship = 0;
     }
 
-    public Monster(int health, int attack, int defense, int special, int speed, int level, Moveset moveset, int dv) {
+    /*public Monster(int health, int attack, int defense, int special, int speed, int level, Moveset moveset, int dv) {
         this.health = health;
         this.attack = attack;
         this.defense = defense;
@@ -52,7 +50,7 @@ public class Monster {
         status = null;
         item = null;
         friendship = 0;
-    }
+    }*/
 
     public String getName() {
         return name;
@@ -60,54 +58,6 @@ public class Monster {
 
     public void setName(String name) {
         this.name = name;
-    }
-
-    public int getHealth() {
-        return health;
-    }
-
-    public void setHealth(int health) {
-        if (health < 0) {
-            this.health = 0;
-            return;
-        }
-
-        if (health > this.health) { // TODO: change 'this.health' to the monster's max health
-        }
-
-        this.health = health;
-    }
-
-    public int getAttack() {
-        return attack;
-    }
-
-    public void setAttack(int attack) {
-        this.attack = attack;
-    }
-
-    public int getDefense() {
-        return defense;
-    }
-
-    public void setDefense(int defense) {
-        this.defense = defense;
-    }
-
-    public int getSpecial() {
-        return special;
-    }
-
-    public void setSpecial(int special) {
-        this.special = special;
-    }
-
-    public int getSpeed() {
-        return speed;
-    }
-
-    public void setSpeed(int speed) {
-        this.speed = speed;
     }
 
     public int getLevel() {
@@ -122,6 +72,10 @@ public class Monster {
         return moveset;
     }
 
+    public Stats getStats() {
+        return stats;
+    }
+
     public int getDv() {
         return dv;
     }
@@ -132,13 +86,6 @@ public class Monster {
 
     public Typing getTyping() {
         return typing;
-    }
-
-    public Type getFirstType() {
-        return typing.firstType();
-    }
-    public Type getSecondType() {
-        return typing.secondType();
     }
 
     public void setRandomDv() {

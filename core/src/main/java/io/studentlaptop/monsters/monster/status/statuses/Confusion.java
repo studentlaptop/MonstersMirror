@@ -22,6 +22,6 @@ public class Confusion extends Status {
         if (recoverChance == 3) {
             monster.setStatus(null);
         }
-        monster.setHealth(monster.getHealth() / 6);
+        monster.getStats().setHealth(monster.getStats().getHealth() / 6);
     }
 }
