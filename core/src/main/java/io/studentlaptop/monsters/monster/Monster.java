@@ -70,21 +70,8 @@ public class Monster {
         return stats.getIVs();
     }
 
-    public int getDv() {
-        return dv;
-    }
-
-    public void setDv(int dv) {
-        this.dv = dv;
-    }
-
     public Typing getTyping() {
         return typing;
-    }
-
-    public void setRandomDv() {
-        RandomGenerator rng = RandomGenerator.of("L64X128MixRandom");
-        this.dv = rng.nextInt(0, 25);
     }
 
     public Status getStatus() {
