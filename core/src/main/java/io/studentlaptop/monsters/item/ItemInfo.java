@@ -40,13 +40,13 @@ public enum ItemInfo {
         .category(Category.BERRIES)) {
         @Override
         public void effect(Monster monster) {
-            monster.getStats().setHealth(monster.getStats().getHealth() + 10);
+            monster.getBattleStats().setHealth(monster.getBattleStats().getHealth() + 10);
         }
 
         @Override
         public void battleHeldEffect(Monster monster) {
-            if (monster.getStats().getHealth() <= monster.getSpecies().getBaseHealth() / 2) { // TODO: change right hand condition to monster's max health
-                monster.getStats().setHealth(monster.getStats().getHealth() + 10);
+            if (monster.getBattleStats().getHealth() <= monster.getBattleStats().getMaxStats().getHealth() / 2) {
+                monster.getBattleStats().setHealth(monster.getBattleStats().getHealth() + 10);
             }
         }
     },
@@ -76,12 +76,12 @@ public enum ItemInfo {
         .category(Category.BERRIES)) {
         @Override
         public void effect(Monster monster) {
-            monster.getStats().setHealth(monster.getStats().getHealth() + 30);
+            monster.getBattleStats().setHealth(monster.getBattleStats().getHealth() + 30);
         }
         @Override
         public void battleHeldEffect(Monster monster) {
-            if (monster.getStats().getHealth() <= monster.getSpecies().getBaseHealth() / 2) { // TODO: change right hand condition to monster's max health
-                monster.getStats().setHealth(monster.getStats().getHealth() + 30);
+            if (monster.getBattleStats().getHealth() <= monster.getBattleStats().getMaxStats().getHealth() / 2) {
+                monster.getBattleStats().setHealth(monster.getBattleStats().getHealth() + 30);
             }
         }
     },

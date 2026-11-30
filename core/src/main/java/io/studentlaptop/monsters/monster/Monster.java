@@ -3,15 +3,15 @@ package io.studentlaptop.monsters.monster;
 import io.studentlaptop.monsters.item.ItemInfo;
 import io.studentlaptop.monsters.monster.moveset.Moveset;
 import io.studentlaptop.monsters.monster.stats.BattleStats;
+import io.studentlaptop.monsters.monster.stats.EffortValues;
+import io.studentlaptop.monsters.monster.stats.IndividualValues;
 import io.studentlaptop.monsters.monster.stats.Stats;
 import io.studentlaptop.monsters.monster.status.Status;
 
-import java.util.EnumMap;
 import java.util.random.RandomGenerator;
 
-import static io.studentlaptop.monsters.monster.stats.BattleStats.*;
-
 public class Monster {
+    public static final int MAX_LEVEL = 100;
     private String name;
     private final Moveset moveset;
     private int level;
@@ -38,20 +38,6 @@ public class Monster {
         friendship = 0;
     }
 
-    /*public Monster(int health, int attack, int defense, int special, int speed, int level, Moveset moveset, int dv) {
-        this.health = health;
-        this.attack = attack;
-        this.defense = defense;
-        this.special = special;
-        this.speed = speed;
-        this.level = level;
-        this.moveset = moveset;
-        this.dv = dv;
-        status = null;
-        item = null;
-        friendship = 0;
-    }*/
-
     public String getName() {
         return name;
     }
@@ -72,8 +58,16 @@ public class Monster {
         return moveset;
     }
 
-    public Stats getStats() {
-        return stats;
+    public BattleStats getBattleStats() {
+        return stats.getBattleStats();
+    }
+
+    public EffortValues getEVs() {
+        return stats.getEVs();
+    }
+
+    public IndividualValues getIVs() {
+        return stats.getIVs();
     }
 
     public int getDv() {

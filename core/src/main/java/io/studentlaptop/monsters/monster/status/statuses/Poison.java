@@ -17,6 +17,6 @@ public class Poison extends Status {
 
     @Override
     public void behavior(Monster monster) {
-        monster.getStats().setHealth((monster.getStats().getHealth() / 8));
+        monster.getBattleStats().setHealth((monster.getBattleStats().getHealth() / 8));
     }
 }

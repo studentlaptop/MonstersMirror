@@ -17,6 +17,6 @@ public class Freeze extends Status {
 
     @Override
     public void behavior(Monster monster) {
-        monster.getStats().setHealth(monster.getStats().getHealth() / 3);
+        monster.getBattleStats().setHealth(monster.getBattleStats().getHealth() / 3);
     }
 }
