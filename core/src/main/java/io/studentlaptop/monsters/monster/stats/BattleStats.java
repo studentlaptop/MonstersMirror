@@ -4,17 +4,17 @@ import io.studentlaptop.monsters.monster.Monster;
 
 import java.util.EnumMap;
 
-import static io.studentlaptop.monsters.monster.stats.StatParameter.*;
-import static io.studentlaptop.monsters.monster.stats.StatParameter.SPECIAL_ATTACK;
-import static io.studentlaptop.monsters.monster.stats.StatParameter.SPECIAL_DEFENSE;
-import static io.studentlaptop.monsters.monster.stats.StatParameter.SPEED;
+import static io.studentlaptop.monsters.monster.stats.Stat.*;
+import static io.studentlaptop.monsters.monster.stats.Stat.SPECIAL_ATTACK;
+import static io.studentlaptop.monsters.monster.stats.Stat.SPECIAL_DEFENSE;
+import static io.studentlaptop.monsters.monster.stats.Stat.SPEED;
 
-public class BattleStats implements Stat {
-    public static final int STAT_MAX = 999;
-    private final EnumMap<StatParameter, Integer> stats = new EnumMap<>(StatParameter.class);
+public class BattleStats extends AbstractStats {
+    private static final int STAT_MAX = 999;
     private final BattleStats maxStats;
 
     BattleStats(Monster monster) {
+        super();
         stats.put(HEALTH, monster.getSpecies().getBaseHealth());
         stats.put(ATTACK, monster.getSpecies().getBaseAttack());
         stats.put(DEFENSE, monster.getSpecies().getBaseDefense());
@@ -25,13 +25,8 @@ public class BattleStats implements Stat {
         maxStats = this;
     }
 
-    public Stat getMaxStats() {
+    public BattleStats getMaxStats() {
         return maxStats;
-    }
-
-    @Override
-    public int getHealth() {
-        return stats.get(HEALTH);
     }
 
     @Override
@@ -44,18 +39,8 @@ public class BattleStats implements Stat {
     }
 
     @Override
-    public int getAttack() {
-        return stats.get(ATTACK);
-    }
-
-    @Override
     public void setAttack(int attack) {
         stats.put(ATTACK, Math.min(attack, STAT_MAX));
-    }
-
-    @Override
-    public int getDefense() {
-        return stats.get(DEFENSE);
     }
 
     @Override
@@ -64,28 +49,13 @@ public class BattleStats implements Stat {
     }
 
     @Override
-    public int getSpecialAttack() {
-        return stats.get(SPECIAL_ATTACK);
-    }
-
-    @Override
     public void setSpecialAttack(int specialAttack) {
         stats.put(SPECIAL_ATTACK, Math.min(specialAttack, STAT_MAX));
     }
 
     @Override
-    public int getSpecialDefense() {
-        return stats.get(SPECIAL_DEFENSE);
-    }
-
-    @Override
     public void setSpecialDefense(int specialDefense) {
         stats.put(SPECIAL_DEFENSE, Math.min(specialDefense, STAT_MAX));
-    }
-
-    @Override
-    public int getSpeed() {
-        return stats.get(SPEED);
     }
 
     @Override

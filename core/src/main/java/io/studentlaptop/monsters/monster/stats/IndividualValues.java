@@ -1,74 +1,41 @@
 package io.studentlaptop.monsters.monster.stats;
 
-import java.util.EnumMap;
+import static io.studentlaptop.monsters.monster.stats.Stat.*;
 
-import static io.studentlaptop.monsters.monster.stats.StatParameter.*;
-
-public class IndividualValues implements Stat {
-    public static final int IV_MAX = 31;
-    private final EnumMap<StatParameter, Integer> IVs;
+public class IndividualValues extends AbstractStats {
+    private static final int IV_MAX = 31;
 
     IndividualValues() {
-        IVs = StatUtils.createIVs();
-    }
-
-    @Override
-    public int getHealth() {
-        return IVs.get(HEALTH);
+        super(StatUtils.createRandomIVs());
     }
 
     @Override
     public void setHealth(int health) {
-        IVs.put(HEALTH, Math.min(health, IV_MAX));
-    }
-
-    @Override
-    public int getAttack() {
-        return IVs.get(ATTACK);
+        stats.put(HEALTH, Math.min(health, IV_MAX));
     }
 
     @Override
     public void setAttack(int attack) {
-        IVs.put(ATTACK, Math.min(attack, IV_MAX));
-    }
-
-    @Override
-    public int getDefense() {
-        return IVs.get(DEFENSE);
+        stats.put(ATTACK, Math.min(attack, IV_MAX));
     }
 
     @Override
     public void setDefense(int defense) {
-        IVs.put(DEFENSE, Math.min(defense, IV_MAX));
-    }
-
-    @Override
-    public int getSpecialAttack() {
-        return IVs.get(SPECIAL_ATTACK);
+        stats.put(DEFENSE, Math.min(defense, IV_MAX));
     }
 
     @Override
     public void setSpecialAttack(int specialAttack) {
-        IVs.put(SPECIAL_ATTACK, Math.min(specialAttack, IV_MAX));
-    }
-
-    @Override
-    public int getSpecialDefense() {
-        return IVs.get(SPECIAL_DEFENSE);
+        stats.put(SPECIAL_ATTACK, Math.min(specialAttack, IV_MAX));
     }
 
     @Override
     public void setSpecialDefense(int specialDefense) {
-        IVs.put(SPECIAL_DEFENSE, Math.min(specialDefense, IV_MAX));
-    }
-
-    @Override
-    public int getSpeed() {
-        return IVs.get(SPEED);
+        stats.put(SPECIAL_DEFENSE, Math.min(specialDefense, IV_MAX));
     }
 
     @Override
     public void setSpeed(int speed) {
-        IVs.put(SPEED, Math.min(speed, IV_MAX));
+        stats.put(SPEED, Math.min(speed, IV_MAX));
     }
 }

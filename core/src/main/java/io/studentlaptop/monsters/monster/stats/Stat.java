@@ -1,27 +1,13 @@
 package io.studentlaptop.monsters.monster.stats;
 
-public interface Stat {
-    int getHealth();
+public enum Stat {
+    HEALTH,
+    ATTACK,
+    DEFENSE,
+    SPEED,
+    SPECIAL_ATTACK,
+    SPECIAL_DEFENSE
+    ;
 
-    void setHealth(int health);
-
-    int getAttack();
-
-    void setAttack(int attack);
-
-    int getDefense();
-
-    void setDefense(int defense);
-
-    int getSpecialAttack();
-
-    void setSpecialAttack(int specialAttack);
-
-    int getSpecialDefense();
-
-    void setSpecialDefense(int specialDefense);
-
-    int getSpeed();
-
-    void setSpeed(int speed);
+    public static final Stat[] values = Stat.values();
 }

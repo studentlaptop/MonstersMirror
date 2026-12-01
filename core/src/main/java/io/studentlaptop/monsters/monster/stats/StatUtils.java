@@ -3,15 +3,16 @@ package io.studentlaptop.monsters.monster.stats;
 import java.util.EnumMap;
 import java.util.random.RandomGenerator;
 
-import static io.studentlaptop.monsters.monster.stats.StatParameter.*;
+import static io.studentlaptop.monsters.monster.stats.Stat.*;
 
 public class StatUtils {
-    static EnumMap<StatParameter, Integer> createIVs() {
-        EnumMap<StatParameter, Integer> randomIVs = new EnumMap<>(StatParameter.class);
+    private static final int IV_MAX = 31;
+    static EnumMap<Stat, Integer> createRandomIVs() {
+        EnumMap<Stat, Integer> randomIVs = new EnumMap<>(Stat.class);
         RandomGenerator rng = RandomGenerator.of("L64X128MixRandom");
 
-        for (StatParameter iv : values) {
-            randomIVs.put(iv, rng.nextInt(0, IndividualValues.IV_MAX));
+        for (Stat stat : values) {
+            randomIVs.put(stat, rng.nextInt(0, IV_MAX));
         }
 
         return randomIVs;

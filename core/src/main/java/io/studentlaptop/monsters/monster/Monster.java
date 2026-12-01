@@ -5,29 +5,27 @@ import io.studentlaptop.monsters.monster.moveset.Moveset;
 import io.studentlaptop.monsters.monster.stats.BattleStats;
 import io.studentlaptop.monsters.monster.stats.EffortValues;
 import io.studentlaptop.monsters.monster.stats.IndividualValues;
-import io.studentlaptop.monsters.monster.stats.Stats;
+import io.studentlaptop.monsters.monster.stats.StatData;
 import io.studentlaptop.monsters.monster.status.Status;
 
-import java.util.random.RandomGenerator;
-
 public class Monster {
-    public static final int MAX_LEVEL = 100;
+    private static final int MAX_LEVEL = 100;
     private String name;
     private final Moveset moveset;
     private int level;
     private int dv;
     private Status status;
-    private Typing typing;
-    private int dexNum;
+    private final Typing typing;
+    private final int dexNum;
     private SpeciesInfo species;
     private int friendship;
     private ItemInfo item;
 
-    private final Stats stats;
+    private final StatData statData;
 
     public Monster(SpeciesInfo species) {
         this.species = species;
-        this.stats = new Stats(this);
+        this.statData = new StatData(this);
         this.name = species.toString();
         this.typing = species.getTyping();
         this.moveset = new Moveset(/*species, level*/); // TODO: instantiate with first learnable move via MoveSet.Builder
@@ -37,6 +35,9 @@ public class Monster {
         item = null;
         friendship = 0;
     }
+
+    /* TODO: maybe create a constructor for evolving monsters. Some fields are final and may require constructing
+    another monster */
 
     public String getName() {
         return name;
@@ -59,15 +60,15 @@ public class Monster {
     }
 
     public BattleStats getBattleStats() {
-        return stats.getBattleStats();
+        return statData.getBattleStats();
     }
 
     public EffortValues getEVs() {
-        return stats.getEVs();
+        return statData.getEVs();
     }
 
     public IndividualValues getIVs() {
-        return stats.getIVs();
+        return statData.getIVs();
     }
 
     public Typing getTyping() {
