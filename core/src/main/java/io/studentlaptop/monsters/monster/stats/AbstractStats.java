@@ -7,11 +7,11 @@ import static io.studentlaptop.monsters.monster.stats.Stat.*;
 public abstract class AbstractStats {
     protected final EnumMap<Stat, Integer> stats;
 
-    public AbstractStats() {
+    protected AbstractStats() {
         this.stats = new EnumMap<>(Stat.class);
     }
 
-    public AbstractStats(EnumMap<Stat, Integer> stats) {
+    protected AbstractStats(EnumMap<Stat, Integer> stats) {
         this.stats = stats;
     }
 
@@ -19,11 +19,9 @@ public abstract class AbstractStats {
         return stats.get(HEALTH);
     }
 
-
     public int getAttack() {
         return stats.get(ATTACK);
     }
-
 
     public int getDefense() {
         return stats.get(DEFENSE);
@@ -41,6 +39,10 @@ public abstract class AbstractStats {
         return stats.get(SPEED);
     }
 
+    protected void clone(AbstractStats abstractStats) {
+        stats.putAll(abstractStats.stats);
+    }
+
     public abstract void setHealth(int health);
 
     public abstract void setAttack(int attack);
@@ -52,6 +54,4 @@ public abstract class AbstractStats {
     public abstract void setSpecialDefense(int specialDefense);
 
     public abstract void setSpeed(int speed);
-
-
 }

@@ -2,10 +2,7 @@ package io.studentlaptop.monsters.monster;
 
 import io.studentlaptop.monsters.item.ItemInfo;
 import io.studentlaptop.monsters.monster.moveset.Moveset;
-import io.studentlaptop.monsters.monster.stats.BattleStats;
-import io.studentlaptop.monsters.monster.stats.EffortValues;
-import io.studentlaptop.monsters.monster.stats.IndividualValues;
-import io.studentlaptop.monsters.monster.stats.StatData;
+import io.studentlaptop.monsters.monster.stats.*;
 import io.studentlaptop.monsters.monster.status.Status;
 
 public class Monster {
@@ -13,7 +10,6 @@ public class Monster {
     private String name;
     private final Moveset moveset;
     private int level;
-    private int dv;
     private Status status;
     private final Typing typing;
     private final int dexNum;

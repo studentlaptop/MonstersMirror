@@ -7,6 +7,7 @@ import static io.studentlaptop.monsters.monster.stats.Stat.*;
 
 public class StatUtils {
     private static final int IV_MAX = 31;
+
     static EnumMap<Stat, Integer> createRandomIVs() {
         EnumMap<Stat, Integer> randomIVs = new EnumMap<>(Stat.class);
         RandomGenerator rng = RandomGenerator.of("L64X128MixRandom");
