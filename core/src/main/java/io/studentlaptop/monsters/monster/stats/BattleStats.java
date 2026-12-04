@@ -11,7 +11,7 @@ import static io.studentlaptop.monsters.monster.stats.Stat.SPEED;
 
 public class BattleStats extends AbstractStats {
     private static final int STAT_MAX = 999;
-    private final BattleStats maxStats;
+    private int maxHealth;
 
     BattleStats(Monster monster) {
         super();
@@ -22,11 +22,7 @@ public class BattleStats extends AbstractStats {
         stats.put(SPECIAL_ATTACK, monster.getSpecies().getBaseSpecialAttack());
         stats.put(SPECIAL_DEFENSE, monster.getSpecies().getBaseSpecialDefense());
 
-        maxStats = this;
-    }
-
-    public BattleStats getMaxStats() {
-        return maxStats;
+        maxHealth = this.getHealth();
     }
 
     @Override
@@ -34,13 +30,25 @@ public class BattleStats extends AbstractStats {
         if (health < 0) {
             stats.put(HEALTH, 0);
         } else {
-            stats.put(HEALTH, Math.min(health, maxStats.getHealth()));
+            stats.put(HEALTH, Math.min(health, maxHealth));
+        }
+    }
+
+    public int getMaxHealth() {
+        return maxHealth;
+    }
+
+    public void setMaxHealth(int maxHealth) {
+        if (maxHealth < 0) {
+            this.maxHealth = 0;
+        } else {
+            this.maxHealth = Math.min(maxHealth, STAT_MAX);
         }
     }
 
     @Override
     public void setAttack(int attack) {
-        stats.put(ATTACK, Math.min(attack, STAT_MAX));
+        stats.put(ATTACK, STAT_MAX);
     }
 
     @Override

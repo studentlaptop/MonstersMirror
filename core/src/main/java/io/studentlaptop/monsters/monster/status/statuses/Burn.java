@@ -17,6 +17,6 @@ public class Burn extends Status {
 
     @Override
     public void behavior(Monster monster) {
-        monster.getBattleStats().setHealth(monster.getBattleStats().getHealth() / 6);
+        monster.getStats().battleStats().setHealth(monster.getStats().battleStats().getHealth() / 6);
     }
 }

@@ -55,16 +55,8 @@ public class Monster {
         return moveset;
     }
 
-    public BattleStats getBattleStats() {
-        return statData.getBattleStats();
-    }
-
-    public EffortValues getEVs() {
-        return statData.getEVs();
-    }
-
-    public IndividualValues getIVs() {
-        return statData.getIVs();
+    public StatData getStats() {
+        return statData;
     }
 
     public Typing getTyping() {

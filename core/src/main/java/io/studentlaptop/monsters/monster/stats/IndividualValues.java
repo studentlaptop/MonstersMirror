@@ -3,7 +3,7 @@ package io.studentlaptop.monsters.monster.stats;
 import static io.studentlaptop.monsters.monster.stats.Stat.*;
 
 public class IndividualValues extends AbstractStats {
-    private static final int IV_MAX = 31;
+    static final int IV_MAX = 31;
 
     IndividualValues() {
         super(StatUtils.createRandomIVs());
