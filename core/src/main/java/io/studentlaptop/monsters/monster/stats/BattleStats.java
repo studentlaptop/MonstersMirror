@@ -2,8 +2,6 @@ package io.studentlaptop.monsters.monster.stats;
 
 import io.studentlaptop.monsters.monster.Monster;
 
-import java.util.EnumMap;
-
 import static io.studentlaptop.monsters.monster.stats.Stat.*;
 import static io.studentlaptop.monsters.monster.stats.Stat.SPECIAL_ATTACK;
 import static io.studentlaptop.monsters.monster.stats.Stat.SPECIAL_DEFENSE;
@@ -48,26 +46,46 @@ public class BattleStats extends AbstractStats {
 
     @Override
     public void setAttack(int attack) {
-        stats.put(ATTACK, STAT_MAX);
+        if (attack < 0) {
+            stats.put(ATTACK, 0);
+        } else {
+            stats.put(ATTACK, Math.min(attack, STAT_MAX));
+        }
     }
 
     @Override
     public void setDefense(int defense) {
-        stats.put(DEFENSE, Math.min(defense, STAT_MAX));
+        if (defense < 0) {
+            stats.put(DEFENSE, 0);
+        } else {
+            stats.put(DEFENSE, Math.min(defense, STAT_MAX));
+        }
     }
 
     @Override
     public void setSpecialAttack(int specialAttack) {
-        stats.put(SPECIAL_ATTACK, Math.min(specialAttack, STAT_MAX));
+        if (specialAttack < 0) {
+            stats.put(SPECIAL_ATTACK, 0);
+        } else {
+            stats.put(SPECIAL_ATTACK, Math.min(specialAttack, STAT_MAX));
+        }
     }
 
     @Override
     public void setSpecialDefense(int specialDefense) {
-        stats.put(SPECIAL_DEFENSE, Math.min(specialDefense, STAT_MAX));
+        if (specialDefense < 0) {
+            stats.put(SPECIAL_DEFENSE, 0);
+        } else {
+            stats.put(SPECIAL_DEFENSE, Math.min(specialDefense, STAT_MAX));
+        }
     }
 
     @Override
     public void setSpeed(int speed) {
-        stats.put(SPEED, Math.min(speed, STAT_MAX));
+        if (speed < 0) {
+            stats.put(SPEED, 0);
+        } else {
+            stats.put(SPEED, Math.min(speed, STAT_MAX));
+        }
     }
 }
