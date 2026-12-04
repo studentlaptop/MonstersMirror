@@ -23,6 +23,33 @@ public class StatSetter {
         return this;
     }
 
+    public StatSetter battleStats(int value) {
+        stats = statData.battleStats();
+        setAll(value);
+        return this;
+    }
+
+    public StatSetter EVs(int value) {
+        stats = statData.EVs();
+        setAll(value);
+        return this;
+    }
+
+    public StatSetter IVs(int value) {
+        stats = statData.IVs();
+        setAll(value);
+        return this;
+    }
+
+    private void setAll(int value) {
+        health(value);
+        attack(value);
+        defense(value);
+        specialAttack(value);
+        specialDefense(value);
+        speed(value);
+    }
+
     public StatSetter health(int health) {
         if (stats instanceof BattleStats battleStats) {
             battleStats.setMaxHealth(health);
