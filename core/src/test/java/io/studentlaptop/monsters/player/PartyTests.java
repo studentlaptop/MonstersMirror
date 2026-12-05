@@ -3,6 +3,7 @@ package io.studentlaptop.monsters.player;
 import io.studentlaptop.monsters.monster.Monster;
 import io.studentlaptop.monsters.monster.SpeciesInfo;
 import io.studentlaptop.monsters.player.party.Party;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -16,12 +17,20 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class PartyTests {
+    private static final int REQ_LENGTH = 6;
+    private Player player;
+    private Monster eevee;
+    private Monster bulbasaur;
+
+    @BeforeEach
+    public void init() {
+        player = new Player("");
+        eevee = new Monster(SpeciesInfo.EEVEE);
+        bulbasaur = new Monster(SpeciesInfo.BULBASAUR);
+    }
+
     @Test
     public void GetSetAndAddTo() {
-        Player player = new Player("test");
-        Monster eevee = new Monster(SpeciesInfo.EEVEE);
-        Monster bulbasaur = new Monster(SpeciesInfo.BULBASAUR);
-
         player.getParty().addFirst(eevee);
 
         for (int i = 1; i < player.getParty().size(); i++) {
@@ -40,9 +49,6 @@ public class PartyTests {
 
     @Test
     public void RemoveFromAndClear() {
-        Player player = new Player("test");
-        Monster eevee = new Monster(SpeciesInfo.EEVEE);
-
         player.getParty().add(eevee);
         player.getParty().add(eevee);
 
@@ -53,10 +59,6 @@ public class PartyTests {
 
     @Test
     public void IndexOfAndContains() {
-        Player player = new Player("test");
-        Monster eevee = new Monster(SpeciesInfo.EEVEE);
-        Monster bulbasaur = new Monster(SpeciesInfo.BULBASAUR);
-
         // eevee added to party while rest of party is null
         player.getParty().add(eevee);
 
@@ -74,8 +76,6 @@ public class PartyTests {
 
     @Test
     public void givenCollection_whenNewPartyWithCollection_thenAssertPartyIsInitialized() {
-        Monster eevee = new Monster(SpeciesInfo.EEVEE);
-
         Party party = new Party();
         party.add(eevee);
 
@@ -92,23 +92,22 @@ public class PartyTests {
         assertAll(() ->
             assertEquals(party, partyByPartyObj), () ->
             assertEquals(party, partyByArray), () ->
-            assertEquals(Party.REQ_LENGTH, partyByArray.size()), () ->
+            assertEquals(REQ_LENGTH, partyByArray.size()), () ->
             assertEquals(partyByPartyObj, partyByCollection), () ->
             assertEquals(new Party(), partyByEmptyCollection), () ->
-            assertEquals(Party.REQ_LENGTH, partyByCollection.size())
+            assertEquals(REQ_LENGTH, partyByCollection.size())
         );
     }
 
     @Test
     public void givenBuilder_whenNewPartyWithBuilder_thenAssertPartyIsInitialized() {
-        Monster eevee = new Monster(SpeciesInfo.EEVEE);
         Party party = new Party(List.of(eevee));
         Party partyByBuilder = new Party.Builder().first(eevee).build();
 
         assertAll(() ->
             assertNotNull(partyByBuilder), () ->
             assertEquals(party, partyByBuilder), () ->
-            assertEquals(Party.REQ_LENGTH, partyByBuilder.size())
+            assertEquals(REQ_LENGTH, partyByBuilder.size())
         );
     }
 }
