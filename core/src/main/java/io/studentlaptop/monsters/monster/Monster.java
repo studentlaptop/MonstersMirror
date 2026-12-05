@@ -19,14 +19,15 @@ public class Monster {
 
     private final StatData statData;
 
-    public Monster(SpeciesInfo species) {
+    public Monster(SpeciesInfo species, int level) {
         this.species = species;
         this.statData = new StatData(this);
+        this.level = 1;
+        MonsterUtils.setCalculatedStats(this);
         this.name = species.toString();
         this.typing = species.getTyping();
         this.moveset = new Moveset(/*species, level*/); // TODO: instantiate with first learnable move via MoveSet.Builder
         this.dexNum = species.getDexNum();
-        this.level = 1;
         status = null;
         item = null;
         friendship = 0;

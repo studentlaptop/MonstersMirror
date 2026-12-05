@@ -20,8 +20,8 @@ public class SaveScratch {
         json.setOutputType(JsonWriter.OutputType.json);
 
         Player player = new Player("Noah");
-        player.getParty().set(0, new Monster(SpeciesInfo.ABRA));
-        player.getParty().add(new Monster(SpeciesInfo.EEVEE));
+        player.getParty().set(0, new Monster(SpeciesInfo.ABRA, 1));
+        player.getParty().add(new Monster(SpeciesInfo.EEVEE, 1));
         player.putInventory(ItemInfo.FIRE_STONE);
         player.putInventory(ItemInfo.FIRE_STONE);
         player.putInventory(ItemInfo.WATER_STONE);

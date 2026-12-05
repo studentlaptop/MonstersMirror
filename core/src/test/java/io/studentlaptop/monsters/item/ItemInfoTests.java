@@ -25,7 +25,7 @@ public class ItemInfoTests {
 
     @Test
     public void evolutionItem() {
-        Monster eevee = new Monster(SpeciesInfo.EEVEE);
+        Monster eevee = new Monster(SpeciesInfo.EEVEE, 1);
         ItemInfo.FIRE_STONE.effect(eevee);
 
         assertEquals(SpeciesInfo.FLAREON, eevee.getSpecies());

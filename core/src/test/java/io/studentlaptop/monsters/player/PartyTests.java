@@ -25,8 +25,8 @@ public class PartyTests {
     @BeforeEach
     public void init() {
         player = new Player("");
-        eevee = new Monster(SpeciesInfo.EEVEE);
-        bulbasaur = new Monster(SpeciesInfo.BULBASAUR);
+        eevee = new Monster(SpeciesInfo.EEVEE, 1);
+        bulbasaur = new Monster(SpeciesInfo.BULBASAUR, 1);
     }
 
     @Test

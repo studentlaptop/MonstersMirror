@@ -16,7 +16,7 @@ public class StatSetterTests {
 
     @BeforeEach
     public void init() {
-        monster = new Monster(SpeciesInfo.BULBASAUR);
+        monster = new Monster(SpeciesInfo.BULBASAUR, 1);
     }
 
     @Test

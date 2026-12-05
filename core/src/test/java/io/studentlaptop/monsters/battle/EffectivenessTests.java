@@ -24,10 +24,10 @@ public class EffectivenessTests {
     Move normalMove = new Move(MoveInfo.TACKLE);
     Move rockMove = new Move(MoveInfo.ROCK_SLIDE);
 
-    Monster bugFlyingMonster = new Monster(SpeciesInfo.BUTTERFREE);
-    Monster ghostMonster = new Monster(SpeciesInfo.GASTLY);
-    Monster grassMonster = new Monster(SpeciesInfo.BULBASAUR);
-    Monster rockMonster = new Monster(SpeciesInfo.KABUTO);
+    Monster bugFlyingMonster = new Monster(SpeciesInfo.BUTTERFREE, 1);
+    Monster ghostMonster = new Monster(SpeciesInfo.GASTLY, 1);
+    Monster grassMonster = new Monster(SpeciesInfo.BULBASAUR, 1);
+    Monster rockMonster = new Monster(SpeciesInfo.KABUTO, 1);
 
     @Test
     @DisplayName("Move v. Monster EffectModifier")
