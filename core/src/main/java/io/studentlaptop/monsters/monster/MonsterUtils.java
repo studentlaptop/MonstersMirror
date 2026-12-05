@@ -15,9 +15,7 @@ public class MonsterUtils {
         return calculatedHealth;
     }
 
-    private static int statEquation(int base, int level, int EV, int IV) {
-        int nature = 1; // TODO: implement natures
-
+    private static int statEquation(int base, int level, int EV, int IV, int nature) {
         return ((((2 * base + IV + (int) (EV / 4)) * level) / 100) + 5) * nature;
     }
 
@@ -26,6 +24,7 @@ public class MonsterUtils {
         int level = monster.getLevel();
         int EV;
         int IV;
+        int nature = 1; // TODO: implement natures
         switch (stat) {
             case HEALTH -> {
                 return healthEquation(monster);
@@ -34,31 +33,31 @@ public class MonsterUtils {
                 base = monster.getSpecies().getBaseAttack();
                 EV = monster.getStats().EVs().getAttack();
                 IV = monster.getStats().IVs().getAttack();
-                return statEquation(base, level, EV, IV);
+                return statEquation(base, level, EV, IV, nature);
             }
             case DEFENSE -> {
                 base = monster.getSpecies().getBaseDefense();
                 EV = monster.getStats().EVs().getDefense();
                 IV = monster.getStats().IVs().getDefense();
-                return statEquation(base, level, EV, IV);
+                return statEquation(base, level, EV, IV, nature);
             }
             case SPECIAL_ATTACK -> {
                 base = monster.getSpecies().getBaseSpecialAttack();
                 EV = monster.getStats().EVs().getSpecialAttack();
                 IV = monster.getStats().IVs().getSpecialAttack();
-                return statEquation(base, level, EV, IV);
+                return statEquation(base, level, EV, IV, nature);
             }
             case SPECIAL_DEFENSE -> {
                 base = monster.getSpecies().getBaseSpecialDefense();
                 EV = monster.getStats().EVs().getSpecialDefense();
                 IV = monster.getStats().IVs().getSpecialDefense();
-                return statEquation(base, level, EV, IV);
+                return statEquation(base, level, EV, IV, nature);
             }
             case SPEED -> {
                 base = monster.getSpecies().getBaseSpeed();
                 EV = monster.getStats().EVs().getSpeed();
                 IV = monster.getStats().IVs().getSpeed();
-                return statEquation(base, level, EV, IV);
+                return statEquation(base, level, EV, IV, nature);
             }
             default -> {
                 throw new IllegalArgumentException("Unknown stat equation");
