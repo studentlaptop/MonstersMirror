@@ -3,6 +3,8 @@ package io.studentlaptop.monsters.monster.status.statuses;
 import io.studentlaptop.monsters.monster.Monster;
 import io.studentlaptop.monsters.monster.status.Status;
 
+import static io.studentlaptop.monsters.monster.stats.Stat.HEALTH;
+
 public class Confusion extends Status {
     private static final String NAME = "Confusion";
 
@@ -22,6 +24,8 @@ public class Confusion extends Status {
         if (recoverChance == 3) {
             monster.setStatus(null);
         }
-        monster.getStats().battleStats().setHealth(monster.getStats().battleStats().getHealth() / 6);
+        monster.getStats().battleStats()
+            .set(HEALTH,
+                monster.getStats().battleStats().get(HEALTH) / 6);
     }
 }

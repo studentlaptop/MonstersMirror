@@ -41,7 +41,7 @@ public class PartySetterPrototype {
         return this;
     }
 
-    public PartySetterPrototype health(int health) {
+    /*public PartySetterPrototype health(int health) {
         stats.setHealth(health);
         return this;
     }

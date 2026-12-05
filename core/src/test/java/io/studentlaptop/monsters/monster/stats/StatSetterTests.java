@@ -5,6 +5,7 @@ import io.studentlaptop.monsters.monster.SpeciesInfo;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import static io.studentlaptop.monsters.monster.stats.Stat.*;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -25,7 +26,7 @@ public class StatSetterTests {
             .battleStats().health(STAT_MAX);
 
         assertAll(() ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getHealth()), () ->
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(HEALTH)), () ->
             assertEquals(STAT_MAX, monster.getStats().battleStats().getMaxHealth())
         );
     }
@@ -36,7 +37,7 @@ public class StatSetterTests {
             .battleStats().health(-1);
 
         assertAll(() ->
-            assertEquals(0, monster.getStats().battleStats().getHealth()), () ->
+            assertEquals(0, monster.getStats().battleStats().get(HEALTH)), () ->
             assertEquals(0, monster.getStats().battleStats().getMaxHealth())
         );
     }
@@ -53,13 +54,13 @@ public class StatSetterTests {
             .speed(STAT_MAX);
 
         assertAll(() ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getHealth()), () ->
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(HEALTH)), () ->
             assertEquals(STAT_MAX, monster.getStats().battleStats().getMaxHealth()), () ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getAttack()), () ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getDefense()), () ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getSpecialAttack()), () ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getSpecialDefense()), () ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getSpeed())
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(ATTACK)), () ->
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(DEFENSE)), () ->
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(SPECIAL_ATTACK)), () ->
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(SPEED))
         );
     }
 
@@ -75,13 +76,13 @@ public class StatSetterTests {
             .speed(-1);
 
         assertAll(() ->
-            assertEquals(0, monster.getStats().battleStats().getHealth()), () ->
+            assertEquals(0, monster.getStats().battleStats().get(HEALTH)), () ->
             assertEquals(0, monster.getStats().battleStats().getMaxHealth()), () ->
-            assertEquals(0, monster.getStats().battleStats().getAttack()), () ->
-            assertEquals(0, monster.getStats().battleStats().getDefense()), () ->
-            assertEquals(0, monster.getStats().battleStats().getSpecialAttack()), () ->
-            assertEquals(0, monster.getStats().battleStats().getSpecialDefense()), () ->
-            assertEquals(0, monster.getStats().battleStats().getSpeed())
+            assertEquals(0, monster.getStats().battleStats().get(ATTACK)), () ->
+            assertEquals(0, monster.getStats().battleStats().get(DEFENSE)), () ->
+            assertEquals(0, monster.getStats().battleStats().get(SPECIAL_ATTACK)), () ->
+            assertEquals(0, monster.getStats().battleStats().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(0, monster.getStats().battleStats().get(SPEED))
         );
     }
 
@@ -91,13 +92,13 @@ public class StatSetterTests {
             .battleStats(STAT_MAX);
 
         assertAll(() ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getHealth()), () ->
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(HEALTH)), () ->
             assertEquals(STAT_MAX, monster.getStats().battleStats().getMaxHealth()), () ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getAttack()), () ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getDefense()), () ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getSpecialAttack()), () ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getSpecialDefense()), () ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getSpeed())
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(ATTACK)), () ->
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(DEFENSE)), () ->
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(SPECIAL_ATTACK)), () ->
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(SPEED))
         );
     }
 
@@ -107,13 +108,13 @@ public class StatSetterTests {
             .battleStats(-1);
 
         assertAll(() ->
-            assertEquals(0, monster.getStats().battleStats().getHealth()), () ->
+            assertEquals(0, monster.getStats().battleStats().get(HEALTH)), () ->
             assertEquals(0, monster.getStats().battleStats().getMaxHealth()), () ->
-            assertEquals(0, monster.getStats().battleStats().getAttack()), () ->
-            assertEquals(0, monster.getStats().battleStats().getDefense()), () ->
-            assertEquals(0, monster.getStats().battleStats().getSpecialAttack()), () ->
-            assertEquals(0, monster.getStats().battleStats().getSpecialDefense()), () ->
-            assertEquals(0, monster.getStats().battleStats().getSpeed())
+            assertEquals(0, monster.getStats().battleStats().get(ATTACK)), () ->
+            assertEquals(0, monster.getStats().battleStats().get(DEFENSE)), () ->
+            assertEquals(0, monster.getStats().battleStats().get(SPECIAL_ATTACK)), () ->
+            assertEquals(0, monster.getStats().battleStats().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(0, monster.getStats().battleStats().get(SPEED))
         );
     }
 
@@ -129,12 +130,12 @@ public class StatSetterTests {
             .speed(STAT_MAX);
 
         assertAll(() ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getHealth()), () ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getAttack()), () ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getDefense()), () ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getSpecialAttack()), () ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getSpecialDefense()), () ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getSpeed())
+            assertEquals(EV_MAX, monster.getStats().EVs().get(HEALTH)), () ->
+            assertEquals(EV_MAX, monster.getStats().EVs().get(ATTACK)), () ->
+            assertEquals(EV_MAX, monster.getStats().EVs().get(DEFENSE)), () ->
+            assertEquals(EV_MAX, monster.getStats().EVs().get(SPECIAL_ATTACK)), () ->
+            assertEquals(EV_MAX, monster.getStats().EVs().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(EV_MAX, monster.getStats().EVs().get(SPEED))
         );
     }
 
@@ -150,12 +151,12 @@ public class StatSetterTests {
             .speed(-1);
 
         assertAll(() ->
-            assertEquals(0, monster.getStats().EVs().getHealth()), () ->
-            assertEquals(0, monster.getStats().EVs().getAttack()), () ->
-            assertEquals(0, monster.getStats().EVs().getDefense()), () ->
-            assertEquals(0, monster.getStats().EVs().getSpecialAttack()), () ->
-            assertEquals(0, monster.getStats().EVs().getSpecialDefense()), () ->
-            assertEquals(0, monster.getStats().EVs().getSpeed())
+            assertEquals(0, monster.getStats().EVs().get(HEALTH)), () ->
+            assertEquals(0, monster.getStats().EVs().get(ATTACK)), () ->
+            assertEquals(0, monster.getStats().EVs().get(DEFENSE)), () ->
+            assertEquals(0, monster.getStats().EVs().get(SPECIAL_ATTACK)), () ->
+            assertEquals(0, monster.getStats().EVs().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(0, monster.getStats().EVs().get(SPEED))
         );
     }
 
@@ -165,12 +166,12 @@ public class StatSetterTests {
             .EVs(STAT_MAX);
 
         assertAll(() ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getHealth()), () ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getAttack()), () ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getDefense()), () ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getSpecialAttack()), () ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getSpecialDefense()), () ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getSpeed())
+            assertEquals(EV_MAX, monster.getStats().EVs().get(HEALTH)), () ->
+            assertEquals(EV_MAX, monster.getStats().EVs().get(ATTACK)), () ->
+            assertEquals(EV_MAX, monster.getStats().EVs().get(DEFENSE)), () ->
+            assertEquals(EV_MAX, monster.getStats().EVs().get(SPECIAL_ATTACK)), () ->
+            assertEquals(EV_MAX, monster.getStats().EVs().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(EV_MAX, monster.getStats().EVs().get(SPEED))
         );
     }
 
@@ -180,12 +181,12 @@ public class StatSetterTests {
             .EVs(-1);
 
         assertAll(() ->
-            assertEquals(0, monster.getStats().EVs().getHealth()), () ->
-            assertEquals(0, monster.getStats().EVs().getAttack()), () ->
-            assertEquals(0, monster.getStats().EVs().getDefense()), () ->
-            assertEquals(0, monster.getStats().EVs().getSpecialAttack()), () ->
-            assertEquals(0, monster.getStats().EVs().getSpecialDefense()), () ->
-            assertEquals(0, monster.getStats().EVs().getSpeed())
+            assertEquals(0, monster.getStats().EVs().get(HEALTH)), () ->
+            assertEquals(0, monster.getStats().EVs().get(ATTACK)), () ->
+            assertEquals(0, monster.getStats().EVs().get(DEFENSE)), () ->
+            assertEquals(0, monster.getStats().EVs().get(SPECIAL_ATTACK)), () ->
+            assertEquals(0, monster.getStats().EVs().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(0, monster.getStats().EVs().get(SPEED))
         );
     }
 
@@ -201,12 +202,12 @@ public class StatSetterTests {
             .speed(STAT_MAX);
 
         assertAll(() ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getHealth()), () ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getAttack()), () ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getDefense()), () ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getSpecialAttack()), () ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getSpecialDefense()), () ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getSpeed())
+            assertEquals(IV_MAX, monster.getStats().IVs().get(HEALTH)), () ->
+            assertEquals(IV_MAX, monster.getStats().IVs().get(ATTACK)), () ->
+            assertEquals(IV_MAX, monster.getStats().IVs().get(DEFENSE)), () ->
+            assertEquals(IV_MAX, monster.getStats().IVs().get(SPECIAL_ATTACK)), () ->
+            assertEquals(IV_MAX, monster.getStats().IVs().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(IV_MAX, monster.getStats().IVs().get(SPEED))
         );
     }
 
@@ -222,12 +223,12 @@ public class StatSetterTests {
             .speed(-1);
 
         assertAll(() ->
-            assertEquals(0, monster.getStats().IVs().getHealth()), () ->
-            assertEquals(0, monster.getStats().IVs().getAttack()), () ->
-            assertEquals(0, monster.getStats().IVs().getDefense()), () ->
-            assertEquals(0, monster.getStats().IVs().getSpecialAttack()), () ->
-            assertEquals(0, monster.getStats().IVs().getSpecialDefense()), () ->
-            assertEquals(0, monster.getStats().IVs().getSpeed())
+            assertEquals(0, monster.getStats().IVs().get(HEALTH)), () ->
+            assertEquals(0, monster.getStats().IVs().get(ATTACK)), () ->
+            assertEquals(0, monster.getStats().IVs().get(DEFENSE)), () ->
+            assertEquals(0, monster.getStats().IVs().get(SPECIAL_ATTACK)), () ->
+            assertEquals(0, monster.getStats().IVs().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(0, monster.getStats().IVs().get(SPEED))
         );
     }
 
@@ -237,12 +238,12 @@ public class StatSetterTests {
             .IVs(STAT_MAX);
 
         assertAll(() ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getHealth()), () ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getAttack()), () ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getDefense()), () ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getSpecialAttack()), () ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getSpecialDefense()), () ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getSpeed())
+            assertEquals(IV_MAX, monster.getStats().IVs().get(HEALTH)), () ->
+            assertEquals(IV_MAX, monster.getStats().IVs().get(ATTACK)), () ->
+            assertEquals(IV_MAX, monster.getStats().IVs().get(DEFENSE)), () ->
+            assertEquals(IV_MAX, monster.getStats().IVs().get(SPECIAL_ATTACK)), () ->
+            assertEquals(IV_MAX, monster.getStats().IVs().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(IV_MAX, monster.getStats().IVs().get(SPEED))
         );
     }
 
@@ -252,12 +253,12 @@ public class StatSetterTests {
             .IVs(-1);
 
         assertAll(() ->
-            assertEquals(0, monster.getStats().IVs().getHealth()), () ->
-            assertEquals(0, monster.getStats().IVs().getAttack()), () ->
-            assertEquals(0, monster.getStats().IVs().getDefense()), () ->
-            assertEquals(0, monster.getStats().IVs().getSpecialAttack()), () ->
-            assertEquals(0, monster.getStats().IVs().getSpecialDefense()), () ->
-            assertEquals(0, monster.getStats().IVs().getSpeed())
+            assertEquals(0, monster.getStats().IVs().get(HEALTH)), () ->
+            assertEquals(0, monster.getStats().IVs().get(ATTACK)), () ->
+            assertEquals(0, monster.getStats().IVs().get(DEFENSE)), () ->
+            assertEquals(0, monster.getStats().IVs().get(SPECIAL_ATTACK)), () ->
+            assertEquals(0, monster.getStats().IVs().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(0, monster.getStats().IVs().get(SPEED))
         );
     }
 
@@ -290,36 +291,36 @@ public class StatSetterTests {
         ;
 
         assertAll(() ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getHealth()), () ->
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(HEALTH)), () ->
             assertEquals(STAT_MAX, monster.getStats().battleStats().getMaxHealth())
         );
 
         assertAll(() ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getHealth()), () ->
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(HEALTH)), () ->
             assertEquals(STAT_MAX, monster.getStats().battleStats().getMaxHealth()), () ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getAttack()), () ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getDefense()), () ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getSpecialAttack()), () ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getSpecialDefense()), () ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getSpeed())
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(ATTACK)), () ->
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(DEFENSE)), () ->
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(SPECIAL_ATTACK)), () ->
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(SPEED))
         );
 
         assertAll(() ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getHealth()), () ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getAttack()), () ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getDefense()), () ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getSpecialAttack()), () ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getSpecialDefense()), () ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getSpeed())
+            assertEquals(EV_MAX, monster.getStats().EVs().get(HEALTH)), () ->
+            assertEquals(EV_MAX, monster.getStats().EVs().get(ATTACK)), () ->
+            assertEquals(EV_MAX, monster.getStats().EVs().get(DEFENSE)), () ->
+            assertEquals(EV_MAX, monster.getStats().EVs().get(SPECIAL_ATTACK)), () ->
+            assertEquals(EV_MAX, monster.getStats().EVs().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(EV_MAX, monster.getStats().EVs().get(SPEED))
         );
 
         assertAll(() ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getHealth()), () ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getAttack()), () ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getDefense()), () ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getSpecialAttack()), () ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getSpecialDefense()), () ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getSpeed())
+            assertEquals(IV_MAX, monster.getStats().IVs().get(HEALTH)), () ->
+            assertEquals(IV_MAX, monster.getStats().IVs().get(ATTACK)), () ->
+            assertEquals(IV_MAX, monster.getStats().IVs().get(DEFENSE)), () ->
+            assertEquals(IV_MAX, monster.getStats().IVs().get(SPECIAL_ATTACK)), () ->
+            assertEquals(IV_MAX, monster.getStats().IVs().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(IV_MAX, monster.getStats().IVs().get(SPEED))
         );
     }
 
@@ -352,36 +353,36 @@ public class StatSetterTests {
         ;
 
         assertAll(() ->
-            assertEquals(0, monster.getStats().battleStats().getHealth()), () ->
+            assertEquals(0, monster.getStats().battleStats().get(HEALTH)), () ->
             assertEquals(0, monster.getStats().battleStats().getMaxHealth())
         );
 
         assertAll(() ->
-            assertEquals(0, monster.getStats().battleStats().getHealth()), () ->
+            assertEquals(0, monster.getStats().battleStats().get(HEALTH)), () ->
             assertEquals(0, monster.getStats().battleStats().getMaxHealth()), () ->
-            assertEquals(0, monster.getStats().battleStats().getAttack()), () ->
-            assertEquals(0, monster.getStats().battleStats().getDefense()), () ->
-            assertEquals(0, monster.getStats().battleStats().getSpecialAttack()), () ->
-            assertEquals(0, monster.getStats().battleStats().getSpecialDefense()), () ->
-            assertEquals(0, monster.getStats().battleStats().getSpeed())
+            assertEquals(0, monster.getStats().battleStats().get(ATTACK)), () ->
+            assertEquals(0, monster.getStats().battleStats().get(DEFENSE)), () ->
+            assertEquals(0, monster.getStats().battleStats().get(SPECIAL_ATTACK)), () ->
+            assertEquals(0, monster.getStats().battleStats().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(0, monster.getStats().battleStats().get(SPEED))
         );
 
         assertAll(() ->
-            assertEquals(0, monster.getStats().EVs().getHealth()), () ->
-            assertEquals(0, monster.getStats().EVs().getAttack()), () ->
-            assertEquals(0, monster.getStats().EVs().getDefense()), () ->
-            assertEquals(0, monster.getStats().EVs().getSpecialAttack()), () ->
-            assertEquals(0, monster.getStats().EVs().getSpecialDefense()), () ->
-            assertEquals(0, monster.getStats().EVs().getSpeed())
+            assertEquals(0, monster.getStats().EVs().get(HEALTH)), () ->
+            assertEquals(0, monster.getStats().EVs().get(ATTACK)), () ->
+            assertEquals(0, monster.getStats().EVs().get(DEFENSE)), () ->
+            assertEquals(0, monster.getStats().EVs().get(SPECIAL_ATTACK)), () ->
+            assertEquals(0, monster.getStats().EVs().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(0, monster.getStats().EVs().get(SPEED))
         );
 
         assertAll(() ->
-            assertEquals(0, monster.getStats().IVs().getHealth()), () ->
-            assertEquals(0, monster.getStats().IVs().getAttack()), () ->
-            assertEquals(0, monster.getStats().IVs().getDefense()), () ->
-            assertEquals(0, monster.getStats().IVs().getSpecialAttack()), () ->
-            assertEquals(0, monster.getStats().IVs().getSpecialDefense()), () ->
-            assertEquals(0, monster.getStats().IVs().getSpeed())
+            assertEquals(0, monster.getStats().IVs().get(HEALTH)), () ->
+            assertEquals(0, monster.getStats().IVs().get(ATTACK)), () ->
+            assertEquals(0, monster.getStats().IVs().get(DEFENSE)), () ->
+            assertEquals(0, monster.getStats().IVs().get(SPECIAL_ATTACK)), () ->
+            assertEquals(0, monster.getStats().IVs().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(0, monster.getStats().IVs().get(SPEED))
         );
     }
 
@@ -393,36 +394,36 @@ public class StatSetterTests {
             .IVs(STAT_MAX);
 
         assertAll(() ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getHealth()), () ->
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(HEALTH)), () ->
             assertEquals(STAT_MAX, monster.getStats().battleStats().getMaxHealth())
         );
 
         assertAll(() ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getHealth()), () ->
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(HEALTH)), () ->
             assertEquals(STAT_MAX, monster.getStats().battleStats().getMaxHealth()), () ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getAttack()), () ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getDefense()), () ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getSpecialAttack()), () ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getSpecialDefense()), () ->
-            assertEquals(STAT_MAX, monster.getStats().battleStats().getSpeed())
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(ATTACK)), () ->
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(DEFENSE)), () ->
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(SPECIAL_ATTACK)), () ->
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(STAT_MAX, monster.getStats().battleStats().get(SPEED))
         );
 
         assertAll(() ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getHealth()), () ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getAttack()), () ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getDefense()), () ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getSpecialAttack()), () ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getSpecialDefense()), () ->
-            assertEquals(EV_MAX, monster.getStats().EVs().getSpeed())
+            assertEquals(EV_MAX, monster.getStats().EVs().get(HEALTH)), () ->
+            assertEquals(EV_MAX, monster.getStats().EVs().get(ATTACK)), () ->
+            assertEquals(EV_MAX, monster.getStats().EVs().get(DEFENSE)), () ->
+            assertEquals(EV_MAX, monster.getStats().EVs().get(SPECIAL_ATTACK)), () ->
+            assertEquals(EV_MAX, monster.getStats().EVs().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(EV_MAX, monster.getStats().EVs().get(SPEED))
         );
 
         assertAll(() ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getHealth()), () ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getAttack()), () ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getDefense()), () ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getSpecialAttack()), () ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getSpecialDefense()), () ->
-            assertEquals(IV_MAX, monster.getStats().IVs().getSpeed())
+            assertEquals(IV_MAX, monster.getStats().IVs().get(HEALTH)), () ->
+            assertEquals(IV_MAX, monster.getStats().IVs().get(ATTACK)), () ->
+            assertEquals(IV_MAX, monster.getStats().IVs().get(DEFENSE)), () ->
+            assertEquals(IV_MAX, monster.getStats().IVs().get(SPECIAL_ATTACK)), () ->
+            assertEquals(IV_MAX, monster.getStats().IVs().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(IV_MAX, monster.getStats().IVs().get(SPEED))
         );
     }
 
@@ -434,36 +435,36 @@ public class StatSetterTests {
             .IVs(-1);
 
         assertAll(() ->
-            assertEquals(0, monster.getStats().battleStats().getHealth()), () ->
+            assertEquals(0, monster.getStats().battleStats().get(HEALTH)), () ->
             assertEquals(0, monster.getStats().battleStats().getMaxHealth())
         );
 
         assertAll(() ->
-            assertEquals(0, monster.getStats().battleStats().getHealth()), () ->
+            assertEquals(0, monster.getStats().battleStats().get(HEALTH)), () ->
             assertEquals(0, monster.getStats().battleStats().getMaxHealth()), () ->
-            assertEquals(0, monster.getStats().battleStats().getAttack()), () ->
-            assertEquals(0, monster.getStats().battleStats().getDefense()), () ->
-            assertEquals(0, monster.getStats().battleStats().getSpecialAttack()), () ->
-            assertEquals(0, monster.getStats().battleStats().getSpecialDefense()), () ->
-            assertEquals(0, monster.getStats().battleStats().getSpeed())
+            assertEquals(0, monster.getStats().battleStats().get(ATTACK)), () ->
+            assertEquals(0, monster.getStats().battleStats().get(DEFENSE)), () ->
+            assertEquals(0, monster.getStats().battleStats().get(SPECIAL_ATTACK)), () ->
+            assertEquals(0, monster.getStats().battleStats().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(0, monster.getStats().battleStats().get(SPEED))
         );
 
         assertAll(() ->
-            assertEquals(0, monster.getStats().EVs().getHealth()), () ->
-            assertEquals(0, monster.getStats().EVs().getAttack()), () ->
-            assertEquals(0, monster.getStats().EVs().getDefense()), () ->
-            assertEquals(0, monster.getStats().EVs().getSpecialAttack()), () ->
-            assertEquals(0, monster.getStats().EVs().getSpecialDefense()), () ->
-            assertEquals(0, monster.getStats().EVs().getSpeed())
+            assertEquals(0, monster.getStats().EVs().get(HEALTH)), () ->
+            assertEquals(0, monster.getStats().EVs().get(ATTACK)), () ->
+            assertEquals(0, monster.getStats().EVs().get(DEFENSE)), () ->
+            assertEquals(0, monster.getStats().EVs().get(SPECIAL_ATTACK)), () ->
+            assertEquals(0, monster.getStats().EVs().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(0, monster.getStats().EVs().get(SPEED))
         );
 
         assertAll(() ->
-            assertEquals(0, monster.getStats().IVs().getHealth()), () ->
-            assertEquals(0, monster.getStats().IVs().getAttack()), () ->
-            assertEquals(0, monster.getStats().IVs().getDefense()), () ->
-            assertEquals(0, monster.getStats().IVs().getSpecialAttack()), () ->
-            assertEquals(0, monster.getStats().IVs().getSpecialDefense()), () ->
-            assertEquals(0, monster.getStats().IVs().getSpeed())
+            assertEquals(0, monster.getStats().IVs().get(HEALTH)), () ->
+            assertEquals(0, monster.getStats().IVs().get(ATTACK)), () ->
+            assertEquals(0, monster.getStats().IVs().get(DEFENSE)), () ->
+            assertEquals(0, monster.getStats().IVs().get(SPECIAL_ATTACK)), () ->
+            assertEquals(0, monster.getStats().IVs().get(SPECIAL_DEFENSE)), () ->
+            assertEquals(0, monster.getStats().IVs().get(SPEED))
         );
     }
 }

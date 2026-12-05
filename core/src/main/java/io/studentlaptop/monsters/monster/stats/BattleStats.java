@@ -13,22 +13,22 @@ public class BattleStats extends AbstractStats {
 
     BattleStats(Monster monster) {
         super();
-        stats.put(HEALTH, monster.getSpecies().getBaseHealth());
-        stats.put(ATTACK, monster.getSpecies().getBaseAttack());
-        stats.put(DEFENSE, monster.getSpecies().getBaseDefense());
-        stats.put(SPEED, monster.getSpecies().getBaseSpeed());
-        stats.put(SPECIAL_ATTACK, monster.getSpecies().getBaseSpecialAttack());
-        stats.put(SPECIAL_DEFENSE, monster.getSpecies().getBaseSpecialDefense());
+        stats.put(HEALTH, monster.getSpecies().getBaseStat(HEALTH));
+        stats.put(ATTACK, monster.getSpecies().getBaseStat(ATTACK));
+        stats.put(DEFENSE, monster.getSpecies().getBaseStat(DEFENSE));
+        stats.put(SPEED, monster.getSpecies().getBaseStat(SPEED));
+        stats.put(SPECIAL_ATTACK, monster.getSpecies().getBaseStat(SPECIAL_ATTACK));
+        stats.put(SPECIAL_DEFENSE, monster.getSpecies().getBaseStat(SPECIAL_DEFENSE));
 
-        maxHealth = this.getHealth();
+        maxHealth = this.get(HEALTH);
     }
 
     @Override
-    public void setHealth(int health) {
-        if (health < 0) {
-            stats.put(HEALTH, 0);
+    public void set(Stat stat, int value) {
+        if (value < 0) {
+            stats.put(stat, 0);
         } else {
-            stats.put(HEALTH, Math.min(health, maxHealth));
+            stats.put(stat, Math.min(value, STAT_MAX));
         }
     }
 
@@ -41,51 +41,6 @@ public class BattleStats extends AbstractStats {
             this.maxHealth = 0;
         } else {
             this.maxHealth = Math.min(maxHealth, STAT_MAX);
-        }
-    }
-
-    @Override
-    public void setAttack(int attack) {
-        if (attack < 0) {
-            stats.put(ATTACK, 0);
-        } else {
-            stats.put(ATTACK, Math.min(attack, STAT_MAX));
-        }
-    }
-
-    @Override
-    public void setDefense(int defense) {
-        if (defense < 0) {
-            stats.put(DEFENSE, 0);
-        } else {
-            stats.put(DEFENSE, Math.min(defense, STAT_MAX));
-        }
-    }
-
-    @Override
-    public void setSpecialAttack(int specialAttack) {
-        if (specialAttack < 0) {
-            stats.put(SPECIAL_ATTACK, 0);
-        } else {
-            stats.put(SPECIAL_ATTACK, Math.min(specialAttack, STAT_MAX));
-        }
-    }
-
-    @Override
-    public void setSpecialDefense(int specialDefense) {
-        if (specialDefense < 0) {
-            stats.put(SPECIAL_DEFENSE, 0);
-        } else {
-            stats.put(SPECIAL_DEFENSE, Math.min(specialDefense, STAT_MAX));
-        }
-    }
-
-    @Override
-    public void setSpeed(int speed) {
-        if (speed < 0) {
-            stats.put(SPEED, 0);
-        } else {
-            stats.put(SPEED, Math.min(speed, STAT_MAX));
         }
     }
 }

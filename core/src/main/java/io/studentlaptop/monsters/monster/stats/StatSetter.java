@@ -1,5 +1,7 @@
 package io.studentlaptop.monsters.monster.stats;
 
+import static io.studentlaptop.monsters.monster.stats.Stat.*;
+
 public class StatSetter {
     private final StatData statData;
     private AbstractStats stats;
@@ -54,32 +56,32 @@ public class StatSetter {
         if (stats instanceof BattleStats battleStats) {
             battleStats.setMaxHealth(health);
         }
-        stats.setHealth(health);
+        stats.set(HEALTH, health);
         return this;
     }
 
     public StatSetter attack(int attack) {
-        stats.setAttack(attack);
+        stats.set(ATTACK, attack);
         return this;
     }
 
     public StatSetter defense(int defense) {
-        stats.setDefense(defense);
+        stats.set(DEFENSE, defense);
         return this;
     }
 
     public StatSetter specialAttack(int specialAttack) {
-        stats.setSpecialAttack(specialAttack);
+        stats.set(SPECIAL_ATTACK, specialAttack);
         return this;
     }
 
     public StatSetter specialDefense(int specialDefense) {
-        stats.setSpecialDefense(specialDefense);
+        stats.set(SPECIAL_DEFENSE, specialDefense);
         return this;
     }
 
     public StatSetter speed(int speed) {
-        stats.setSpeed(speed);
+        stats.set(SPEED, speed);
         return this;
     }
 }

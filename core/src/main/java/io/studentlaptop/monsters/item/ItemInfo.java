@@ -2,6 +2,7 @@ package io.studentlaptop.monsters.item;
 
 import io.studentlaptop.monsters.monster.Monster;
 import io.studentlaptop.monsters.monster.move.Move;
+import io.studentlaptop.monsters.monster.stats.Stat;
 import io.studentlaptop.monsters.monster.status.statuses.*;
 
 public enum ItemInfo {
@@ -40,13 +41,13 @@ public enum ItemInfo {
         .category(Category.BERRIES)) {
         @Override
         public void effect(Monster monster) {
-            monster.getStats().battleStats().setHealth(monster.getStats().battleStats().getHealth() + 10);
+            monster.getStats().battleStats().set(Stat.HEALTH, monster.getStats().battleStats().get(Stat.HEALTH) + 10);
         }
 
         @Override
         public void battleHeldEffect(Monster monster) {
-            if (monster.getStats().battleStats().getHealth() <= monster.getStats().battleStats().getMaxHealth() / 2) {
-                monster.getStats().battleStats().setHealth(monster.getStats().battleStats().getHealth() + 10);
+            if (monster.getStats().battleStats().get(Stat.HEALTH) <= monster.getStats().battleStats().getMaxHealth() / 2) {
+                monster.getStats().battleStats().set(Stat.HEALTH, monster.getStats().battleStats().get(Stat.HEALTH) + 10);
             }
         }
     },
@@ -76,12 +77,12 @@ public enum ItemInfo {
         .category(Category.BERRIES)) {
         @Override
         public void effect(Monster monster) {
-            monster.getStats().battleStats().setHealth(monster.getStats().battleStats().getHealth() + 30);
+            monster.getStats().battleStats().set(Stat.HEALTH, monster.getStats().battleStats().get(Stat.HEALTH) + 30);
         }
         @Override
         public void battleHeldEffect(Monster monster) {
-            if (monster.getStats().battleStats().getHealth() <= monster.getStats().battleStats().getMaxHealth() / 2) {
-                monster.getStats().battleStats().setHealth(monster.getStats().battleStats().getHealth() + 30);
+            if (monster.getStats().battleStats().get(Stat.HEALTH) <= monster.getStats().battleStats().getMaxHealth() / 2) {
+                monster.getStats().battleStats().set(Stat.HEALTH, monster.getStats().battleStats().get(Stat.HEALTH) + 30);
             }
         }
     },

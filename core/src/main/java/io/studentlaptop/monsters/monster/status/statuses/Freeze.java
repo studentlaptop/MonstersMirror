@@ -3,6 +3,8 @@ package io.studentlaptop.monsters.monster.status.statuses;
 import io.studentlaptop.monsters.monster.Monster;
 import io.studentlaptop.monsters.monster.status.Status;
 
+import static io.studentlaptop.monsters.monster.stats.Stat.HEALTH;
+
 public class Freeze extends Status {
     private static final String NAME = "Freeze";
 
@@ -17,6 +19,8 @@ public class Freeze extends Status {
 
     @Override
     public void behavior(Monster monster) {
-        monster.getStats().battleStats().setHealth(monster.getStats().battleStats().getHealth() / 3);
+        monster.getStats().battleStats()
+            .set(HEALTH,
+                monster.getStats().battleStats().get(HEALTH) / 3);
     }
 }

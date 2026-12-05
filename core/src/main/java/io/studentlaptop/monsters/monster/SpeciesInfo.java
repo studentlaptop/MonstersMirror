@@ -1,9 +1,12 @@
 package io.studentlaptop.monsters.monster;
 
 import io.studentlaptop.monsters.item.ItemInfo;
+import io.studentlaptop.monsters.monster.stats.Stat;
 
 import java.time.LocalTime;
 import java.util.EnumMap;
+
+import static io.studentlaptop.monsters.monster.stats.Stat.*;
 
 public enum SpeciesInfo {
     BULBASAUR(new Builder()
@@ -651,11 +654,11 @@ public enum SpeciesInfo {
     ;
 
     private final Typing typing;
-    private final EnumMap<Info, Integer> info;
+    private final EnumMap<Stat, Integer> baseStats;
 
     SpeciesInfo(Builder builder) {
         this.typing = builder.typing;
-        this.info = builder.info;
+        this.baseStats = builder.baseStats;
     }
 
     public int getDexNum() {
@@ -666,28 +669,8 @@ public enum SpeciesInfo {
         return typing;
     }
 
-    public int getBaseHealth() {
-        return info.getOrDefault(Info.BASE_HEALTH, 1);
-    }
-
-    public int getBaseAttack() {
-        return info.getOrDefault(Info.BASE_ATTACK, 1);
-    }
-
-    public int getBaseDefense() {
-        return info.getOrDefault(Info.BASE_DEFENSE, 1);
-    }
-
-    public int getBaseSpeed() {
-        return info.getOrDefault(Info.BASE_SPEED, 1);
-    }
-
-    public int getBaseSpecialAttack() {
-        return info.getOrDefault(Info.BASE_SPECIAL_ATTACK, 1);
-    }
-
-    public int getBaseSpecialDefense() {
-        return info.getOrDefault(Info.BASE_SPECIAL_DEFENSE, 1);
+    public int getBaseStat(Stat stat) {
+        return baseStats.getOrDefault(stat, 1);
     }
 
     public SpeciesInfo getEvolution(Monster monster) {
@@ -701,7 +684,7 @@ public enum SpeciesInfo {
 
     private static class Builder {
         private Typing typing;
-        private final EnumMap<Info, Integer> info = new EnumMap<>(Info.class);
+        private final EnumMap<Stat, Integer> baseStats = new EnumMap<>(Stat.class);
 
         private Builder typing(Type type) {
             this.typing = new Typing(type);
@@ -714,43 +697,33 @@ public enum SpeciesInfo {
         }
 
         private Builder baseHealth(Integer health) {
-            this.info.put(Info.BASE_HEALTH, health);
+            this.baseStats.put(HEALTH, health);
             return this;
         }
 
         private Builder baseAttack(Integer attack) {
-            this.info.put(Info.BASE_ATTACK, attack);
+            this.baseStats.put(ATTACK, attack);
             return this;
         }
 
         private Builder baseDefense(Integer defense) {
-            this.info.put(Info.BASE_DEFENSE, defense);
+            this.baseStats.put(DEFENSE, defense);
             return this;
         }
 
         private Builder baseSpeed(Integer speed) {
-            this.info.put(Info.BASE_SPEED, speed);
+            this.baseStats.put(SPEED, speed);
             return this;
         }
 
         private Builder baseSpecialAttack(Integer specialAttack) {
-            this.info.put(Info.BASE_SPECIAL_ATTACK, specialAttack);
+            this.baseStats.put(SPECIAL_ATTACK, specialAttack);
             return this;
         }
 
         private Builder baseSpecialDefense(Integer specialDefense) {
-            this.info.put(Info.BASE_SPECIAL_DEFENSE, specialDefense);
+            this.baseStats.put(SPECIAL_DEFENSE, specialDefense);
             return this;
         }
-    }
-
-    private enum Info {
-        TYPING,
-        BASE_HEALTH,
-        BASE_ATTACK,
-        BASE_DEFENSE,
-        BASE_SPEED,
-        BASE_SPECIAL_ATTACK,
-        BASE_SPECIAL_DEFENSE,
     }
 }
