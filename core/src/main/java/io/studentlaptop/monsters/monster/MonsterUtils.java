@@ -9,14 +9,21 @@ public class MonsterUtils {
         int EV = monster.getStats().EVs().getHealth();
         int IV = monster.getStats().IVs().getHealth();
 
-        int calculatedHealth = ((2 * base + IV + (int) (EV / 4)) * level) / 100;
-        calculatedHealth += level + 10;
+        int baseHealthFactor = base * 2;
+        int evFactor = EV / 4;
+        int numerator = (baseHealthFactor + IV + evFactor) * level;
+        int fraction = numerator / 100;
 
-        return calculatedHealth;
+        return fraction + level + 10;
     }
 
     private static int statEquation(int base, int level, int EV, int IV, int nature) {
-        return ((((2 * base + IV + (int) (EV / 4)) * level) / 100) + 5) * nature;
+        int baseStatFactor = base * 2;
+        int evFactor = EV / 4;
+        int numerator = (baseStatFactor + IV + evFactor) * level;
+        int fraction = numerator / 100;
+
+        return (fraction + 5) * nature;
     }
 
     private static int statCalculator(Monster monster, Stat stat) {
