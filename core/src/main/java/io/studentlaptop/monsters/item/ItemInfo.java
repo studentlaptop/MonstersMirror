@@ -2,6 +2,7 @@ package io.studentlaptop.monsters.item;
 
 import io.studentlaptop.monsters.monster.Monster;
 import io.studentlaptop.monsters.monster.move.Move;
+import io.studentlaptop.monsters.monster.stats.BattleStats;
 import io.studentlaptop.monsters.monster.stats.Stat;
 import io.studentlaptop.monsters.monster.status.statuses.*;
 
@@ -46,7 +47,7 @@ public enum ItemInfo {
 
         @Override
         public void battleHeldEffect(Monster monster) {
-            if (monster.getStats().battleStats().get(Stat.HEALTH) <= monster.getStats().battleStats().getMaxHealth() / 2) {
+            if (monster.getStats().battleStats().get(Stat.HEALTH) <= monster.getStats().battleStats().get(BattleStats.MaxHealth.MAX_HEALTH) / 2) {
                 monster.getStats().battleStats().set(Stat.HEALTH, monster.getStats().battleStats().get(Stat.HEALTH) + 10);
             }
         }
@@ -81,7 +82,7 @@ public enum ItemInfo {
         }
         @Override
         public void battleHeldEffect(Monster monster) {
-            if (monster.getStats().battleStats().get(Stat.HEALTH) <= monster.getStats().battleStats().getMaxHealth() / 2) {
+            if (monster.getStats().battleStats().get(Stat.HEALTH) <= monster.getStats().battleStats().get(BattleStats.MaxHealth.MAX_HEALTH) / 2) {
                 monster.getStats().battleStats().set(Stat.HEALTH, monster.getStats().battleStats().get(Stat.HEALTH) + 30);
             }
         }

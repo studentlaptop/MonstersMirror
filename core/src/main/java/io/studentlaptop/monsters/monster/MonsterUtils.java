@@ -2,7 +2,8 @@ package io.studentlaptop.monsters.monster;
 
 import io.studentlaptop.monsters.monster.stats.Stat;
 
-import static io.studentlaptop.monsters.monster.stats.Stat.*;
+import static io.studentlaptop.monsters.monster.stats.BattleStats.MaxHealth.MAX_HEALTH;
+import static io.studentlaptop.monsters.monster.stats.Stat.HEALTH;
 
 public class MonsterUtils {
     private static int healthEquation(Monster monster) {
@@ -44,8 +45,8 @@ public class MonsterUtils {
 
     static void setCalculatedStats(Monster monster) {
         for (Stat stat : Stat.values) {
-            if  (stat == HEALTH) {
-                monster.getStats().battleStats().setMaxHealth(healthEquation(monster));
+            if (stat == HEALTH) {
+                monster.getStats().battleStats().set(MAX_HEALTH, healthEquation(monster));
             }
             monster.getStats().battleStats().set(stat, statCalculator(monster, stat));
         }

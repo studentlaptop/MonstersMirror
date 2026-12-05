@@ -1,5 +1,6 @@
 package io.studentlaptop.monsters.monster.stats;
 
+import static io.studentlaptop.monsters.monster.stats.BattleStats.MaxHealth.MAX_HEALTH;
 import static io.studentlaptop.monsters.monster.stats.Stat.*;
 
 public class StatSetter {
@@ -54,7 +55,7 @@ public class StatSetter {
 
     public StatSetter health(int health) {
         if (stats instanceof BattleStats battleStats) {
-            battleStats.setMaxHealth(health);
+            battleStats.set(MAX_HEALTH, health);
         }
         stats.set(HEALTH, health);
         return this;
