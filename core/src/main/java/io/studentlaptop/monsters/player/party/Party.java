@@ -7,7 +7,7 @@ import java.util.Arrays;
 import java.util.Collection;
 
 public class Party extends AbstractList<Monster> {
-    public static final int REQ_LENGTH = 6;
+    private static final int REQ_LENGTH = 6;
     private Monster[] party;
 
     public Party() {

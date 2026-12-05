@@ -33,7 +33,7 @@ public class PartySetterPrototype {
      */
     public PartySetterPrototype statType(StatType statType) {
         switch (statType) {
-            case MAX_BATTLE_STATS -> this.stats = monster.getStats().battleStats();
+            case BATTLE_STATS -> this.stats = monster.getStats().battleStats();
             case EV -> this.stats = monster.getStats().EVs();
             case IV -> this.stats = monster.getStats().IVs();
             default -> throw new IllegalArgumentException("Unknown stat type");
