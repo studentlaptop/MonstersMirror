@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import static io.studentlaptop.monsters.monster.stats.BattleStats.MaxHealth.MAX_HEALTH;
 import static io.studentlaptop.monsters.monster.stats.Stat.*;
+import static io.studentlaptop.monsters.monster.stats.StatType.*;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -16,15 +17,16 @@ public class StatSetterTests {
     private static final int IV_MAX = 31;
     private Monster monster;
 
+
     @BeforeEach
     public void init() {
         monster = new Monster(SpeciesInfo.BULBASAUR, 1);
     }
 
     @Test
-    public void givenMonsterStatsSetterBattleStats_WhenHealthCalledWithSTAT_MAX_ThenBattleStatsHealthAndMaxHealthAreSetToSTAT_MAX() {
-        monster.getStats().setter()
-            .battleStats().health(STAT_MAX);
+    public void givenMonsterStatsSetterWithBattleStats_WhenHealthCalledWithSTAT_MAX_ThenBattleStatsHealthAndMaxHealthAreSetToSTAT_MAX() {
+        monster.getStats().setter(BATTLE_STATS)
+            .health(STAT_MAX);
 
         assertAll(() ->
             assertEquals(STAT_MAX, monster.getStats().battleStats().get(HEALTH)), () ->
@@ -33,9 +35,9 @@ public class StatSetterTests {
     }
 
     @Test
-    public void givenMonsterStatsSetterBattleStats_WhenHealthCalledWithNegativeInteger_ThenBattleStatsHealthAndMaxHealthAreSetToZero() {
-        monster.getStats().setter()
-            .battleStats().health(-1);
+    public void givenMonsterStatsSetterWithBattleStats_WhenHealthCalledWithNegativeInteger_ThenBattleStatsHealthAndMaxHealthAreSetToZero() {
+        monster.getStats().setter(BATTLE_STATS)
+            .health(-1);
 
         assertAll(() ->
             assertEquals(0, monster.getStats().battleStats().get(HEALTH)), () ->
@@ -44,9 +46,8 @@ public class StatSetterTests {
     }
 
     @Test
-    public void givenMonsterStatsSetterBattleStats_WhenSettersCalledWithSTAT_MAX_ThenBattleStatsAreSetToSTAT_MAX() {
-        monster.getStats().setter()
-            .battleStats()
+    public void givenMonsterStatsSetterWithBattleStats_WhenSettersCalledWithSTAT_MAX_ThenBattleStatsAreSetToSTAT_MAX() {
+        monster.getStats().setter(BATTLE_STATS)
             .health(STAT_MAX)
             .attack(STAT_MAX)
             .defense(STAT_MAX)
@@ -66,9 +67,8 @@ public class StatSetterTests {
     }
 
     @Test
-    public void givenMonsterStatsSetterBattleStats_WhenSettersCalledWithNegativeInteger_ThenBattleStatsAreSetToZero() {
-        monster.getStats().setter()
-            .battleStats()
+    public void givenMonsterStatsSetterWithBattleStats_WhenSettersCalledWithNegativeInteger_ThenBattleStatsAreSetToZero() {
+        monster.getStats().setter(BATTLE_STATS)
             .health(-1)
             .attack(-1)
             .defense(-1)
@@ -88,9 +88,8 @@ public class StatSetterTests {
     }
 
     @Test
-    public void givenMonsterStatsSetter_WhenBattleStatsCalledWithSTAT_MAX_ThenBattleStatsAreSetToSTAT_MAX() {
-        monster.getStats().setter()
-            .battleStats(STAT_MAX);
+    public void givenMonsterStatsSetter_WhenBattleStatsPassedWithSTAT_MAX_ThenBattleStatsAreSetToSTAT_MAX() {
+        monster.getStats().setter(BATTLE_STATS, STAT_MAX);
 
         assertAll(() ->
             assertEquals(STAT_MAX, monster.getStats().battleStats().get(HEALTH)), () ->
@@ -104,9 +103,8 @@ public class StatSetterTests {
     }
 
     @Test
-    public void givenMonsterStatsSetter_WhenBattleStatsCalledWithNegativeInteger_ThenBattleStatsAreSetToZero() {
-        monster.getStats().setter()
-            .battleStats(-1);
+    public void givenMonsterStatsSetter_WhenBattleStatsPassedWithNegativeInteger_ThenBattleStatsAreSetToZero() {
+        monster.getStats().setter(BATTLE_STATS, -1);
 
         assertAll(() ->
             assertEquals(0, monster.getStats().battleStats().get(HEALTH)), () ->
@@ -120,9 +118,8 @@ public class StatSetterTests {
     }
 
     @Test
-    public void givenMonsterStatsSetterEVs_WhenSettersCalledWithSTAT_MAX_ThenEVsAreSetToEV_MAX() {
-        monster.getStats().setter()
-            .EVs()
+    public void givenMonsterStatsSetterWithEVs_WhenSettersCalledWithSTAT_MAX_ThenEVsAreSetToEV_MAX() {
+        monster.getStats().setter(EV)
             .health(STAT_MAX)
             .attack(STAT_MAX)
             .defense(STAT_MAX)
@@ -141,9 +138,8 @@ public class StatSetterTests {
     }
 
     @Test
-    public void givenMonsterStatsSetterEVs_WhenSettersCalledWithNegativeInteger_ThenEVsAreSetToZero() {
-        monster.getStats().setter()
-            .EVs()
+    public void givenMonsterStatsSetterWithEVs_WhenSettersCalledWithNegativeInteger_ThenEVsAreSetToZero() {
+        monster.getStats().setter(EV)
             .health(-1)
             .attack(-1)
             .defense(-1)
@@ -162,9 +158,8 @@ public class StatSetterTests {
     }
 
     @Test
-    public void givenMonsterStatsSetter_WhenEVsCalledWithSTAT_MAX_ThenEVsAreSetToEV_MAX() {
-        monster.getStats().setter()
-            .EVs(STAT_MAX);
+    public void givenMonsterStatsSetter_WhenEVsPassedWithSTAT_MAX_ThenEVsAreSetToEV_MAX() {
+        monster.getStats().setter(EV, STAT_MAX);
 
         assertAll(() ->
             assertEquals(EV_MAX, monster.getStats().EVs().get(HEALTH)), () ->
@@ -177,9 +172,8 @@ public class StatSetterTests {
     }
 
     @Test
-    public void givenMonsterStatsSetter_WhenEVsCalledWithNegativeInteger_ThenEVsAreSetToZero() {
-        monster.getStats().setter()
-            .EVs(-1);
+    public void givenMonsterStatsSetter_WhenEVsPassedWithNegativeInteger_ThenEVsAreSetToZero() {
+        monster.getStats().setter(EV, -1);
 
         assertAll(() ->
             assertEquals(0, monster.getStats().EVs().get(HEALTH)), () ->
@@ -192,9 +186,8 @@ public class StatSetterTests {
     }
 
     @Test
-    public void givenMonsterStatsSetterIVs_WhenSettersCalledWithSTAT_MAX_ThenIVsAreSetToIV_MAX() {
-        monster.getStats().setter()
-            .IVs()
+    public void givenMonsterStatsSetterWithIVs_WhenSettersCalledWithSTAT_MAX_ThenIVsAreSetToIV_MAX() {
+        monster.getStats().setter(IV)
             .health(STAT_MAX)
             .attack(STAT_MAX)
             .defense(STAT_MAX)
@@ -213,9 +206,8 @@ public class StatSetterTests {
     }
 
     @Test
-    public void givenMonsterStatsIVs_WhenSettersCalledWithNegativeInteger_ThenIVsAreSetToZero() {
-        monster.getStats().setter()
-            .IVs()
+    public void givenMonsterStatsWithIVs_WhenSettersCalledWithNegativeInteger_ThenIVsAreSetToZero() {
+        monster.getStats().setter(IV)
             .health(-1)
             .attack(-1)
             .defense(-1)
@@ -234,9 +226,8 @@ public class StatSetterTests {
     }
 
     @Test
-    public void givenMonsterStatsSetter_WhenIVsCalledWithSTAT_MAX_ThenIVsAreSetToIV_MAX() {
-        monster.getStats().setter()
-            .IVs(STAT_MAX);
+    public void givenMonsterStatsSetter_WhenIVsPassedWithSTAT_MAX_ThenIVsAreSetToIV_MAX() {
+        monster.getStats().setter(IV, STAT_MAX);
 
         assertAll(() ->
             assertEquals(IV_MAX, monster.getStats().IVs().get(HEALTH)), () ->
@@ -249,9 +240,8 @@ public class StatSetterTests {
     }
 
     @Test
-    public void givenMonsterStatsSetter_WhenIVsCalledWithNegativeInteger_ThenIVsAreSetToZero() {
-        monster.getStats().setter()
-            .IVs(-1);
+    public void givenMonsterStatsSetter_WhenIVsPassedWithNegativeInteger_ThenIVsAreSetToZero() {
+        monster.getStats().setter(IV, -1);
 
         assertAll(() ->
             assertEquals(0, monster.getStats().IVs().get(HEALTH)), () ->
@@ -264,32 +254,30 @@ public class StatSetterTests {
     }
 
     @Test
-    public void givenMonsterStatsSetter_WhenStatsAndSettersCalledWithSTAT_MAX_ThenAllStatsAreSetToTheirMax() {
-        monster.getStats().setter()
-            .battleStats()
+    public void givenMonsterStatsSetterWithEachStatType_WhenStatsAndSettersCalledWithSTAT_MAX_ThenAllStatsAreSetToTheirMax() {
+        monster.getStats().setter(BATTLE_STATS)
             .health(STAT_MAX)
             .attack(STAT_MAX)
             .defense(STAT_MAX)
             .specialAttack(STAT_MAX)
             .specialDefense(STAT_MAX)
-            .speed(STAT_MAX)
+            .speed(STAT_MAX);
 
-            .EVs()
+        monster.getStats().setter(EV)
             .health(STAT_MAX)
             .attack(STAT_MAX)
             .defense(STAT_MAX)
             .specialAttack(STAT_MAX)
             .specialDefense(STAT_MAX)
-            .speed(STAT_MAX)
+            .speed(STAT_MAX);
 
-            .IVs()
+        monster.getStats().setter(IV)
             .health(STAT_MAX)
             .attack(STAT_MAX)
             .defense(STAT_MAX)
             .specialAttack(STAT_MAX)
             .specialDefense(STAT_MAX)
-            .speed(STAT_MAX)
-        ;
+            .speed(STAT_MAX);
 
         assertAll(() ->
             assertEquals(STAT_MAX, monster.getStats().battleStats().get(HEALTH)), () ->
@@ -326,25 +314,24 @@ public class StatSetterTests {
     }
 
     @Test
-    public void givenMonsterStatsSetter_WhenStatsAndSettersCalledWithNegativeInteger_ThenAllStatsAreSetToZero() {
-        monster.getStats().setter()
-            .battleStats()
+    public void givenMonsterStatsSetterWithEachStatType_WhenStatsAndSettersCalledWithNegativeInteger_ThenAllStatsAreSetToZero() {
+        monster.getStats().setter(BATTLE_STATS)
             .health(-1)
             .attack(-1)
             .defense(-1)
             .specialAttack(-1)
             .specialDefense(-1)
-            .speed(-1)
+            .speed(-1);
 
-            .EVs()
+        monster.getStats().setter(EV)
             .health(-1)
             .attack(-1)
             .defense(-1)
             .specialAttack(-1)
             .specialDefense(-1)
-            .speed(-1)
+            .speed(-1);
 
-            .IVs()
+        monster.getStats().setter(IV)
             .health(-1)
             .attack(-1)
             .defense(-1)
@@ -388,11 +375,10 @@ public class StatSetterTests {
     }
 
     @Test
-    public void givenMonsterStatsSetter_WhenBattleStatsAndEVsAndIVsAreCalledWithSTAT_MAX_ThenAllStatsAreSetToTheirMax() {
-        monster.getStats().setter()
-            .battleStats(STAT_MAX)
-            .EVs(STAT_MAX)
-            .IVs(STAT_MAX);
+    public void givenMonsterStatsSetter_WhenBattleStatsAndEVsAndIVsArePassedWithSTAT_MAX_ThenAllStatsAreSetToTheirMax() {
+        monster.getStats().setter(BATTLE_STATS, STAT_MAX);
+        monster.getStats().setter(EV, STAT_MAX);
+        monster.getStats().setter(IV, STAT_MAX);
 
         assertAll(() ->
             assertEquals(STAT_MAX, monster.getStats().battleStats().get(HEALTH)), () ->
@@ -429,11 +415,10 @@ public class StatSetterTests {
     }
 
     @Test
-    public void givenMonsterStatsSetter_WhenBattleStatsAndEVsAndIVsAreCalledWithNegativeInteger_ThenAllStatsAreSetToZero() {
-        monster.getStats().setter()
-            .battleStats(-1)
-            .EVs(-1)
-            .IVs(-1);
+    public void givenMonsterStatsSetter_WhenBattleStatsAndEVsAndIVsArePassedWithNegativeInteger_ThenAllStatsAreSetToZero() {
+        monster.getStats().setter(BATTLE_STATS, -1);
+        monster.getStats().setter(EV, -1);
+        monster.getStats().setter(IV, -1);
 
         assertAll(() ->
             assertEquals(0, monster.getStats().battleStats().get(HEALTH)), () ->

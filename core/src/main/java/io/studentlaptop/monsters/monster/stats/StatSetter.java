@@ -11,37 +11,31 @@ public class StatSetter {
         this.statData = statData;
     }
 
-    public StatSetter battleStats() {
+    void battleStats() {
         stats = statData.battleStats();
-        return this;
     }
 
-    public StatSetter EVs() {
+    void EVs() {
         stats = statData.EVs();
-        return this;
     }
 
-    public StatSetter IVs() {
+    void IVs() {
         stats = statData.IVs();
-        return this;
     }
 
-    public StatSetter battleStats(int value) {
+    void battleStats(int value) {
         stats = statData.battleStats();
         setAll(value);
-        return this;
     }
 
-    public StatSetter EVs(int value) {
+    void EVs(int value) {
         stats = statData.EVs();
         setAll(value);
-        return this;
     }
 
-    public StatSetter IVs(int value) {
+    void IVs(int value) {
         stats = statData.IVs();
         setAll(value);
-        return this;
     }
 
     private void setAll(int value) {

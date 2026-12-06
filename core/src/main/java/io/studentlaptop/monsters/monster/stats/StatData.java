@@ -27,7 +27,22 @@ public class StatData {
         return IVs;
     }
 
-    public StatSetter setter() {
+    public StatSetter setter(StatType statType) {
+        switch (statType) {
+            case BATTLE_STATS -> setter.battleStats();
+            case EV -> setter.EVs();
+            case IV -> setter.IVs();
+            default -> throw new IllegalArgumentException("Unknown StatType " + statType);
+        }
         return setter;
+    }
+
+    public void setter(StatType statType, int value) {
+        switch (statType) {
+            case BATTLE_STATS -> setter.battleStats(value);
+            case EV -> setter.EVs(value);
+            case IV -> setter.IVs(value);
+            default -> throw new IllegalArgumentException("Unknown StatType " + statType);
+        }
     }
 }
