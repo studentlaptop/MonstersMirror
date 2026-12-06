@@ -20,12 +20,10 @@ public class BattleStats extends AbstractStats {
 
     BattleStats(Monster monster) {
         super();
-        stats.put(HEALTH, monster.getSpecies().getBaseStat(HEALTH));
-        stats.put(ATTACK, monster.getSpecies().getBaseStat(ATTACK));
-        stats.put(DEFENSE, monster.getSpecies().getBaseStat(DEFENSE));
-        stats.put(SPEED, monster.getSpecies().getBaseStat(SPEED));
-        stats.put(SPECIAL_ATTACK, monster.getSpecies().getBaseStat(SPECIAL_ATTACK));
-        stats.put(SPECIAL_DEFENSE, monster.getSpecies().getBaseStat(SPECIAL_DEFENSE));
+
+        for (Stat stat : Stat.values) {
+            stats.put(stat, monster.getSpecies().getBaseStat(stat));
+        }
 
         maxHealth = MAX_HEALTH;
         maxHealth.statValue = this.get(HEALTH);
