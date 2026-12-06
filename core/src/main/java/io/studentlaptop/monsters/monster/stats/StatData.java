@@ -27,6 +27,12 @@ public class StatData {
         return IVs;
     }
 
+    /**
+     * Returns the StatSetter to allow its methods to be chained.
+     * The given StatType corresponds to StatData fields.
+     * @param statType Stats to be set
+     * @return StatSetter to chain setter methods
+     */
     public StatSetter setter(StatType statType) {
         switch (statType) {
             case BATTLE_STATS -> setter.battleStats();
@@ -37,6 +43,12 @@ public class StatData {
         return setter;
     }
 
+    /**
+     * Sets all values of a StatData field to {@code value}.
+     * The given StatType corresponds to StatData fields.
+     * @param statType Stats to be set
+     * @param value The value of each {@linkplain Stat} in a StatData field.
+     */
     public void setter(StatType statType, int value) {
         switch (statType) {
             case BATTLE_STATS -> setter.battleStats(value);
