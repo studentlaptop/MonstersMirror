@@ -11,30 +11,17 @@ public class StatSetter {
         this.statData = statData;
     }
 
-    void battleStats() {
-        stats = statData.battleStats();
+    void statsToSet(StatType statType) {
+        switch (statType) {
+            case BATTLE_STATS -> stats = statData.battleStats();
+            case EV -> stats = statData.EVs();
+            case IV -> stats = statData.IVs();
+            default -> throw new IllegalArgumentException("Unknown StatType " + statType);
+        }
     }
 
-    void EVs() {
-        stats = statData.EVs();
-    }
-
-    void IVs() {
-        stats = statData.IVs();
-    }
-
-    void battleStats(int value) {
-        stats = statData.battleStats();
-        setAll(value);
-    }
-
-    void EVs(int value) {
-        stats = statData.EVs();
-        setAll(value);
-    }
-
-    void IVs(int value) {
-        stats = statData.IVs();
+    void statsToSet(StatType statType, int value) {
+        statsToSet(statType);
         setAll(value);
     }
 

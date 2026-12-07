@@ -34,12 +34,7 @@ public class StatData {
      * @return StatSetter to chain setter methods
      */
     public StatSetter setter(StatType statType) {
-        switch (statType) {
-            case BATTLE_STATS -> setter.battleStats();
-            case EV -> setter.EVs();
-            case IV -> setter.IVs();
-            default -> throw new IllegalArgumentException("Unknown StatType " + statType);
-        }
+        setter.statsToSet(statType);
         return setter;
     }
 
@@ -50,11 +45,6 @@ public class StatData {
      * @param value The value of each {@linkplain Stat} in a StatData field.
      */
     public void setter(StatType statType, int value) {
-        switch (statType) {
-            case BATTLE_STATS -> setter.battleStats(value);
-            case EV -> setter.EVs(value);
-            case IV -> setter.IVs(value);
-            default -> throw new IllegalArgumentException("Unknown StatType " + statType);
-        }
+        setter.statsToSet(statType, value);
     }
 }
