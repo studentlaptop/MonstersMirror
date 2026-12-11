@@ -22,7 +22,7 @@ public class Monster {
     public Monster(SpeciesInfo species, int level) {
         this.species = species;
         this.statData = new StatData(this);
-        this.level = 1;
+        this.level = level;
         MonsterUtils.setCalculatedStats(this);
         this.name = species.toString();
         this.typing = species.getTyping();
