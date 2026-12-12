@@ -3,7 +3,7 @@ package io.studentlaptop.monsters.monster.move;
 import io.studentlaptop.monsters.monster.Type;
 
 public class Move {
-    public static final int PP_MAX = 3;
+    private static final int PP_MAX = 3;
     private final MoveInfo info;
     private int powerPoints;
     private int maxPowerPoints;
