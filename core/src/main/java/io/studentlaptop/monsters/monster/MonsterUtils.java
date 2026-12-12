@@ -6,7 +6,7 @@ import static io.studentlaptop.monsters.monster.stats.BattleStats.MaxHealth.MAX_
 import static io.studentlaptop.monsters.monster.stats.Stat.HEALTH;
 
 public class MonsterUtils {
-    private static int statEquation(Stat stat, int baseStat, int level, int EV, int IV, int nature) {
+    private static int statCalculator(Stat stat, int baseStat, int level, int EV, int IV, int nature) {
         int baseStatFactor = baseStat * 2;
         int evFactor = EV / 4;
         int numerator = (baseStatFactor + IV + evFactor) * level;
@@ -19,7 +19,7 @@ public class MonsterUtils {
         return (fraction + 5) * nature;
     }
 
-    private static int statCalculator(Monster monster, Stat stat) {
+    private static int calculatedStat(Monster monster, Stat stat) {
         int baseStat = monster.getSpecies().getBaseStat(stat);
         int level = monster.getLevel();
         int EV = monster.getStats().EVs().get(stat);
@@ -27,15 +27,15 @@ public class MonsterUtils {
 
         int nature = 1; // TODO: implement natures
 
-        return statEquation(stat, baseStat, level, EV, IV, nature);
+        return statCalculator(stat, baseStat, level, EV, IV, nature);
     }
 
     static void setCalculatedStats(Monster monster) {
         for (Stat stat : Stat.values) {
             if (stat == HEALTH) {
-                monster.getStats().battleStats().set(MAX_HEALTH, statCalculator(monster, stat));
+                monster.getStats().battleStats().set(MAX_HEALTH, calculatedStat(monster, stat));
             }
-            monster.getStats().battleStats().set(stat, statCalculator(monster, stat));
+            monster.getStats().battleStats().set(stat, calculatedStat(monster, stat));
         }
     }
 }
