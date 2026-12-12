@@ -224,7 +224,8 @@ public enum ItemInfo {
     RARE_CANDY(new Builder()
         .price(4800)) {
         public void effect(Monster monster) {
-            monster.setLevel(monster.getLevel() + 1);
+            monster.levelUp();
+            // display level up message and stat gains
             monster.evolve();
         }
     },
