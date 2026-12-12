@@ -42,13 +42,20 @@ public enum ItemInfo {
         .category(Category.BERRIES)) {
         @Override
         public void effect(Monster monster) {
-            monster.getStats().battleStats().set(Stat.HEALTH, monster.getStats().battleStats().get(Stat.HEALTH) + 10);
+            BattleStats stats = monster.getStats().battleStats();
+            int currentHealth = stats.get(Stat.HEALTH);
+
+            stats.set(Stat.HEALTH, currentHealth + 10);
         }
 
         @Override
         public void battleHeldEffect(Monster monster) {
-            if (monster.getStats().battleStats().get(Stat.HEALTH) <= monster.getStats().battleStats().get(BattleStats.MaxHealth.MAX_HEALTH) / 2) {
-                monster.getStats().battleStats().set(Stat.HEALTH, monster.getStats().battleStats().get(Stat.HEALTH) + 10);
+            BattleStats stats = monster.getStats().battleStats();
+            int currentHealth = stats.get(Stat.HEALTH);
+            int maxHealth = stats.get(BattleStats.MaxHealth.MAX_HEALTH);
+
+            if (currentHealth <= maxHealth / 2) {
+                stats.set(Stat.HEALTH, currentHealth + 10);
             }
         }
     },
@@ -78,12 +85,19 @@ public enum ItemInfo {
         .category(Category.BERRIES)) {
         @Override
         public void effect(Monster monster) {
-            monster.getStats().battleStats().set(Stat.HEALTH, monster.getStats().battleStats().get(Stat.HEALTH) + 30);
+            BattleStats stats = monster.getStats().battleStats();
+            int currentHealth = stats.get(Stat.HEALTH);
+
+            stats.set(Stat.HEALTH, currentHealth + 30);
         }
         @Override
         public void battleHeldEffect(Monster monster) {
-            if (monster.getStats().battleStats().get(Stat.HEALTH) <= monster.getStats().battleStats().get(BattleStats.MaxHealth.MAX_HEALTH) / 2) {
-                monster.getStats().battleStats().set(Stat.HEALTH, monster.getStats().battleStats().get(Stat.HEALTH) + 30);
+            BattleStats stats = monster.getStats().battleStats();
+            int currentHealth = stats.get(Stat.HEALTH);
+            int maxHealth = stats.get(BattleStats.MaxHealth.MAX_HEALTH);
+
+            if (currentHealth <= maxHealth / 2) {
+                stats.set(Stat.HEALTH, currentHealth + 30);
             }
         }
     },
