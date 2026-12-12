@@ -63,6 +63,7 @@ public class Move {
 
     public boolean setPpToMax() {
         if (ppUpCounter != PP_MAX) {
+            ppUpCounter = PP_MAX;
             maxPowerPoints = info.getPowerPoints() * 8/5;
             return true;
         }
