@@ -49,16 +49,19 @@ public class Monster {
     }
 
     public void setLevel(int level) {
-        this.level = level;
-        MonsterUtils.setCalculatedStats(this);
+        if (level < MAX_LEVEL) {
+            this.level = level;
+            MonsterUtils.setCalculatedStats(this);
+        }
     }
 
-    public void levelUp() {
+    public boolean levelUp() {
         if (level < MAX_LEVEL) {
-            level++;
+            setLevel(level + 1);
             MonsterUtils.setCalculatedStats(this);
-            evolve();
+            return true;
         }
+        return false;
     }
 
     public Moveset getMoveset() {
