@@ -152,6 +152,12 @@ public enum ItemInfo {
     MYSTERY_BERRY(new Builder()
         .price(10)
         .category(Category.BERRIES)) {
+        public void effect(Monster monster) {
+            /*
+            open monster moves and select a move.
+            Pass that move to effect(Move)
+             */
+        }
         public void effect(Move move) {
             move.setPowerPoints(move.getPowerPoints() + 5);
         }
