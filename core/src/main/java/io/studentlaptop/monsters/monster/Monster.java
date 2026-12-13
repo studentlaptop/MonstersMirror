@@ -49,7 +49,11 @@ public class Monster {
     }
 
     public void setLevel(int level) {
-        if (level < MAX_LEVEL) {
+        if (level <= 0) {
+            this.level = 1;
+            MonsterUtils.setCalculatedStats(this);
+        }
+        if (level <= MAX_LEVEL) {
             this.level = level;
             MonsterUtils.setCalculatedStats(this);
         }
@@ -58,7 +62,6 @@ public class Monster {
     public boolean levelUp() {
         if (level < MAX_LEVEL) {
             setLevel(level + 1);
-            MonsterUtils.setCalculatedStats(this);
             return true;
         }
         return false;
