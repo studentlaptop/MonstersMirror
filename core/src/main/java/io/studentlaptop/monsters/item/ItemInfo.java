@@ -211,10 +211,14 @@ public enum ItemInfo {
         .price(10)
         .category(Category.BERRIES)) {
         Move move = null;
+        boolean isReadyToUseWhileHeld = false;
 
         @Override
         public boolean effectCondition(Monster monster) {
             for (Move move : monster.getMoveset()) {
+                if (move == null) {
+                    continue;
+                }
                 if (move.getPowerPoints() == 0) {
                     return true;
                 }
@@ -224,9 +228,10 @@ public enum ItemInfo {
         }
 
         public void effect(Monster monster) {
-            // placeholder for held item in-battle case...
-            if (monster.getItem() == this) {
+            if (isReadyToUseWhileHeld) {
                 effect();
+                isReadyToUseWhileHeld = false;
+                return;
             }
             /*
             open monster moves and select a move.
@@ -244,15 +249,21 @@ public enum ItemInfo {
             if (currentPP < maxPP - 5) {
                 IO.println(move.getName() + "'s PP restored by 5!");
             } else {
-                IO.println(move.getName() + "'s PP restored by" + (currentPP - maxPP) + "!");
+                IO.println(move.getName() + "'s PP restored by" + (maxPP - currentPP) + "!");
             }
+
+            move = null;
         }
 
         @Override
         public boolean battleHeldCondition(Monster monster) {
             for (Move move : monster.getMoveset()) {
+                if (move == null) {
+                    continue;
+                }
                 if (move.getPowerPoints() == 0) {
                     this.move = move;
+                    isReadyToUseWhileHeld = true;
                     return true;
                 }
             }
