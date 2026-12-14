@@ -11,10 +11,6 @@ public class IndividualValues extends AbstractStats {
 
     @Override
     public void set(Stat stat, int value) {
-        if (value < 0) {
-            stats.put(stat, 0);
-        } else {
-            stats.put(stat, Math.min(value, IV_MAX));
-        }
+        stats.put(stat, Math.clamp(value, 0, IV_MAX));
     }
 }

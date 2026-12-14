@@ -15,10 +15,6 @@ public class EffortValues extends AbstractStats {
 
     @Override
     public void set(Stat stat, int value) {
-        if (value < 0) {
-            stats.put(stat, 0);
-        } else {
-            stats.put(stat, Math.min(value, EV_MAX));
-        }
+        stats.put(stat, Math.clamp(value, 0, EV_MAX));
     }
 }

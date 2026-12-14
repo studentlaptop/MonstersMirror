@@ -19,6 +19,8 @@ public class Monster {
 
     private final StatData statData;
 
+    public static final int MAX_FRIENDSHIP = 255;
+
     public Monster(SpeciesInfo species, int level) {
         this.species = species;
         this.statData = new StatData(this);
@@ -49,22 +51,12 @@ public class Monster {
     }
 
     public void setLevel(int level) {
-        if (level <= 0) {
-            this.level = 1;
-            MonsterUtils.setCalculatedStats(this);
-        }
-        if (level <= MAX_LEVEL) {
-            this.level = level;
-            MonsterUtils.setCalculatedStats(this);
-        }
+        this.level = Math.clamp(level, 1, MAX_LEVEL);
+        MonsterUtils.setCalculatedStats(this);
     }
 
-    public boolean levelUp() {
-        if (level < MAX_LEVEL) {
-            setLevel(level + 1);
-            return true;
-        }
-        return false;
+    public boolean canLevelUp() {
+        return level < MAX_LEVEL;
     }
 
     public Moveset getMoveset() {
@@ -112,17 +104,21 @@ public class Monster {
             return null;
         }
 
-        var usedItem = item;
-        item.battleHeldEffect(this);
-        item = null;
-        return usedItem;
+        if (item.battleHeldCondition(this)) {
+            var usedItem = item;
+            item.effect(this);
+            setItem(null);
+            return usedItem;
+        }
+        return null;
     }
 
     public int getFriendship() {
         return friendship;
     }
+
     public void setFriendship(int friendship) {
-        this.friendship = friendship;
+        this.friendship = Math.clamp(friendship, 0, MAX_FRIENDSHIP);
     }
 
     /* check if evolvable (separate method or something. If so, put the if statements in that method)

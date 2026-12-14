@@ -17,50 +17,70 @@ public enum ItemInfo {
     ANTIDOTE(new Builder()
         .price(100)) {
         @Override
-        public void effect(Monster monster) {
+        public boolean effectCondition(Monster monster) {
             if (monster.getStatus() instanceof Poison) {
-                monster.setStatus(null);
+                return true;
+            } else {
+                IO.println(monster.getName() + " is not poisoned.");
+                return false;
             }
+        }
+        @Override
+        public void effect(Monster monster) {
+            monster.setStatus(null);
+            IO.println(monster.getName() + " is cured!");
         }
     },
     AWAKENING(new Builder()
         .price(250)) {
         @Override
-        public void effect(Monster monster) {
+        public boolean effectCondition(Monster monster) {
             if (monster.getStatus() instanceof Sleep) {
-                monster.setStatus(null);
+                return true;
+            } else {
+                IO.println(monster.getName() + " is not asleep.");
+                return false;
             }
+        }
+
+        @Override
+        public void effect(Monster monster) {
+            monster.setStatus(null);
+            IO.println(monster.getName() + " is awake!");
         }
     },
     BROKEN_KEY(new Builder()
-        .category(Category.KEY_ITEMS)) {
-        @Override
-        public void effect() {}
-        },
+        .category(Category.KEY_ITEMS))
+    ,
     BERRY(new Builder()
         .price(10)
         .category(Category.BERRIES)) {
         @Override
-        public void effect(Monster monster) {
-            BattleStats stats = monster.getStats().battleStats();
-            int currentHealth = stats.get(Stat.HEALTH);
-
-            stats.set(Stat.HEALTH, currentHealth + 10);
+        public boolean effectCondition(Monster monster) {
+            return ItemInfoUtils.healCondition(monster);
         }
 
         @Override
-        public void battleHeldEffect(Monster monster) {
+        public void effect(Monster monster) {
+            ItemInfoUtils.healEffect(monster, 10);
+        }
+
+        @Override
+        public boolean battleHeldCondition(Monster monster) {
             BattleStats stats = monster.getStats().battleStats();
             int currentHealth = stats.get(Stat.HEALTH);
             int maxHealth = stats.get(BattleStats.MaxHealth.MAX_HEALTH);
 
-            if (currentHealth <= maxHealth / 2) {
-                stats.set(Stat.HEALTH, currentHealth + 10);
-            }
+            return currentHealth <= (maxHealth / 2);
         }
     },
     FIRE_STONE(new Builder()
         .price(2100)) {
+        @Override
+        public boolean effectCondition(Monster monster) {
+            return ItemInfoUtils.evolutionCondition(monster, this);
+        }
+
         @Override
         public void effect(Monster monster) {
             monster.evolve(this);
@@ -69,12 +89,22 @@ public enum ItemInfo {
     WATER_STONE(new Builder()
         .price(2100)) {
         @Override
+        public boolean effectCondition(Monster monster) {
+            return ItemInfoUtils.evolutionCondition(monster, this);
+        }
+
+        @Override
         public void effect(Monster monster) {
             monster.evolve(this);
         }
     },
     LIGHTNING_STONE(new Builder()
         .price(2100)) {
+        @Override
+        public boolean effectCondition(Monster monster) {
+            return ItemInfoUtils.evolutionCondition(monster, this);
+        }
+
         @Override
         public void effect(Monster monster) {
             monster.evolve(this);
@@ -84,149 +114,239 @@ public enum ItemInfo {
         .price(10)
         .category(Category.BERRIES)) {
         @Override
-        public void effect(Monster monster) {
-            BattleStats stats = monster.getStats().battleStats();
-            int currentHealth = stats.get(Stat.HEALTH);
-
-            stats.set(Stat.HEALTH, currentHealth + 30);
+        public boolean effectCondition(Monster monster) {
+            return ItemInfoUtils.healCondition(monster);
         }
+
         @Override
-        public void battleHeldEffect(Monster monster) {
+        public void effect(Monster monster) {
+            ItemInfoUtils.healEffect(monster, 30);
+        }
+
+        @Override
+        public boolean battleHeldCondition(Monster monster) {
             BattleStats stats = monster.getStats().battleStats();
             int currentHealth = stats.get(Stat.HEALTH);
             int maxHealth = stats.get(BattleStats.MaxHealth.MAX_HEALTH);
 
-            if (currentHealth <= maxHealth / 2) {
-                stats.set(Stat.HEALTH, currentHealth + 30);
-            }
+            return currentHealth <= (maxHealth / 2);
         }
     },
     ICE_BERRY(new Builder()
         .price(10)
         .category(Category.BERRIES)) {
         @Override
+        public boolean effectCondition(Monster monster) {
+            if (monster.getStatus() instanceof Burn) {
+                return true;
+            } else {
+                IO.println(monster.getName() + " is not burned.");
+                return false;
+            }
+        }
+
+        @Override
         public void effect(Monster monster) {
             if (monster.getStatus() instanceof Burn) { // TODO: change monster status to a Status object with a parameter for a Statuses Enum
                 monster.setStatus(null);
+                IO.println(monster.getName() + " is no longer burned!");
             }
         }
+
         @Override
-        public void battleHeldEffect(Monster monster) {
-            if (monster.getStatus() instanceof Burn) {
-                monster.setStatus(null);
-            }
+        public boolean battleHeldCondition(Monster monster) {
+            return monster.getStatus() instanceof Burn;
         }
     },
     MINT_BERRY(new Builder()
         .price(10)
         .category(Category.BERRIES)) {
         @Override
-        public void effect(Monster monster) {
+        public boolean effectCondition(Monster monster) {
             if (monster.getStatus() instanceof Sleep) {
-                monster.setStatus(null);
+                return true;
+            } else {
+                IO.println(monster.getName() + " is not asleep.");
+                return false;
             }
         }
+
         @Override
-        public void battleHeldEffect(Monster monster) {
-            if (monster.getStatus() instanceof Sleep) {
+        public void effect(Monster monster) {
                 monster.setStatus(null);
-            }
+                IO.println(monster.getName() + " is awake!");
+        }
+
+        @Override
+        public boolean battleHeldCondition(Monster monster) {
+            return monster.getStatus() instanceof Sleep;
         }
     },
     MIRACLE_BERRY(new Builder()
         .price(10)
         .category(Category.BERRIES)) {
         @Override
-        public void effect(Monster monster) {
+        public boolean effectCondition(Monster monster) {
             if (monster.getStatus() != null) {
-                monster.setStatus(null);
+                return true;
+            } else {
+                IO.println(monster.getName() + " does not have a status.");
+                return false;
             }
         }
         @Override
-        public void battleHeldEffect(Monster monster) {
+        public void effect(Monster monster) {
             if (monster.getStatus() != null) {
                 monster.setStatus(null);
+                IO.println(monster.getName() + " is cured!"); // TODO: maybe detect which specific status is cured
             }
+        }
+
+        @Override
+        public boolean battleHeldCondition(Monster monster) {
+            return monster.getStatus() != null;
         }
     },
     MYSTERY_BERRY(new Builder()
         .price(10)
         .category(Category.BERRIES)) {
-        public void effect(Monster monster) {
-            /*
-            open monster moves and select a move.
-            Pass that move to effect(Move)
-             */
-        }
-        public void effect(Move move) {
-            move.setPowerPoints(move.getPowerPoints() + 5);
-        }
+        Move move = null;
+
         @Override
-        public void battleHeldEffect(Monster monster) {
+        public boolean effectCondition(Monster monster) {
             for (Move move : monster.getMoveset()) {
                 if (move.getPowerPoints() == 0) {
-                    move.setPowerPoints(move.getPowerPoints() + 5);
+                    return true;
                 }
             }
+            IO.println(monster.getName() + "'s moves are at max PP.");
+            return false;
+        }
+
+        public void effect(Monster monster) {
+            // placeholder for held item in-battle case...
+            if (monster.getItem() == this) {
+                effect();
+            }
+            /*
+            open monster moves and select a move.
+            Assign this.move as the picked move, then call effect()
+             */
+        }
+
+        @Override
+        public void effect() {
+            int currentPP = move.getPowerPoints();
+            int maxPP = move.getMaxPowerPoints();
+
+            move.setPowerPoints(currentPP + 5);
+
+            if (currentPP < maxPP - 5) {
+                IO.println(move.getName() + "'s PP restored by 5!");
+            } else {
+                IO.println(move.getName() + "'s PP restored by" + (currentPP - maxPP) + "!");
+            }
+        }
+
+        @Override
+        public boolean battleHeldCondition(Monster monster) {
+            for (Move move : monster.getMoveset()) {
+                if (move.getPowerPoints() == 0) {
+                    this.move = move;
+                    return true;
+                }
+            }
+            return false;
         }
     },
     BURNT_BERRY(new Builder()
         .price(10)
         .category(Category.BERRIES)) {
         @Override
-        public void effect(Monster monster) {
+        public boolean effectCondition(Monster monster) {
             if (monster.getStatus() instanceof Freeze) {
-                monster.setStatus(null);
+                return true;
+            } else {
+                IO.println(monster.getName() + " is not frozen.");
+                return false;
             }
         }
 
         @Override
-        public void battleHeldEffect(Monster monster) {
-            if (monster.getStatus() instanceof Freeze) {
-                monster.setStatus(null);
-            }
+        public void effect(Monster monster) {
+            monster.setStatus(null);
+            IO.println(monster.getName() + " thawed out!");
+        }
+
+        @Override
+        public boolean battleHeldCondition(Monster monster) {
+            return monster.getStatus() instanceof Freeze;
         }
     },
     PRZ_CURE_BERRY(new Builder()
         .price(10)
         .category(Category.BERRIES)) {
         @Override
-        public void effect(Monster monster) {
+        public boolean effectCondition(Monster monster) {
             if (monster.getStatus() instanceof Paralyze) {
-                monster.setStatus(null);
+                return true;
+            } else {
+                IO.println(monster.getName() + " is not paralyzed.");
+                return false;
             }
         }
 
         @Override
-        public void battleHeldEffect(Monster monster) {
+        public void effect(Monster monster) {
             if (monster.getStatus() instanceof Paralyze) {
                 monster.setStatus(null);
+                IO.println(monster.getName() + " is no longer paralyzed!");
             }
+        }
+
+        @Override
+        public boolean battleHeldCondition(Monster monster) {
+            return monster.getStatus() instanceof Paralyze;
         }
     },
     PSN_CURE_BERRY(new Builder()
         .price(10)
         .category(Category.BERRIES)) {
         @Override
-        public void effect(Monster monster) {
+        public boolean effectCondition(Monster monster) {
             if (monster.getStatus() instanceof Poison) {
-                monster.setStatus(null);
+                return true;
+            } else {
+                IO.println(monster.getName() + " is not poisoned.");
+                return false;
             }
         }
 
         @Override
-        public void battleHeldEffect(Monster monster) {
+        public void effect(Monster monster) {
             if (monster.getStatus() instanceof Poison) {
                 monster.setStatus(null);
+                IO.println(monster.getName() + " is cured!");
             }
+        }
+
+        @Override
+        public boolean battleHeldCondition(Monster monster) {
+            return monster.getStatus() instanceof Poison;
         }
     },
     RARE_CANDY(new Builder()
         .price(4800)) {
+        @Override
+        public boolean effectCondition(Monster monster) {
+            return monster.canLevelUp();
+        }
+
+        @Override
         public void effect(Monster monster) {
-            monster.levelUp();
-            // display level up message and stat gains
-            monster.evolve();
+                monster.setLevel(monster.getLevel() + 1);
+                // TODO: display level up message and stat gains
+                monster.evolve();
         }
     },
     ;
@@ -245,10 +365,9 @@ public enum ItemInfo {
 
     public void effect() {}
     public void effect(Monster monster) {}
+    public boolean effectCondition(Monster monster) {return false;}
     public void heldEffect(Monster monster) {}
-    public void battleEffect() {}
-    public void battleEffect(Monster monster) {}
-    public void battleHeldEffect(Monster monster) {}
+    public boolean battleHeldCondition(Monster monster) {return false;}
 
     public int getPrice() {
         return price;

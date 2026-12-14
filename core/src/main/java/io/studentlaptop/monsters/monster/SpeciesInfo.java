@@ -6,6 +6,7 @@ import io.studentlaptop.monsters.monster.stats.Stat;
 import java.time.LocalTime;
 import java.util.EnumMap;
 
+import static io.studentlaptop.monsters.monster.Monster.MAX_FRIENDSHIP;
 import static io.studentlaptop.monsters.monster.stats.Stat.*;
 
 public enum SpeciesInfo {
@@ -572,7 +573,7 @@ public enum SpeciesInfo {
     ) {
         @Override
         public SpeciesInfo getEvolution(Monster monster) {
-            if (monster.getFriendship() == 255) {
+            if (monster.getFriendship() >= FRIENDSHIP_REQ) {
                 if (LocalTime.now().isAfter(LocalTime.of(3, 59, 59))
                         && LocalTime.now().isBefore(LocalTime.of(20, 0, 0))) {
                     return null; // espeon
@@ -653,6 +654,7 @@ public enum SpeciesInfo {
     ),
     ;
 
+    private static final int FRIENDSHIP_REQ = MAX_FRIENDSHIP - 35;
     private final Typing typing;
     private final EnumMap<Stat, Integer> baseStats;
 

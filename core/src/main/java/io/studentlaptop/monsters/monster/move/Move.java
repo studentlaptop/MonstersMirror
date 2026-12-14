@@ -37,11 +37,7 @@ public class Move {
     }
 
     public void setPowerPoints(int powerPoints) {
-        if (powerPoints < 0) {
-            this.powerPoints = 0;
-        } else {
-            this.powerPoints = Math.min(powerPoints, maxPowerPoints);
-        }
+        this.powerPoints = Math.clamp(powerPoints, 0, maxPowerPoints);
     }
 
     public int getMaxPowerPoints() {

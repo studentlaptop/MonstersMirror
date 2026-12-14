@@ -31,15 +31,10 @@ public class BattleStats extends AbstractStats {
 
     @Override
     public void set(Stat stat, int value) {
-        if (value < 0) {
-            stats.put(stat, 0);
-            return;
-        }
-
         if (stat == HEALTH) {
-            stats.put(stat, Math.min(value, maxHealth.statValue));
+            stats.put(stat, Math.clamp(value, 0, maxHealth.statValue));
         } else {
-            stats.put(stat, Math.min(value, STAT_MAX));
+            stats.put(stat, Math.clamp(value, 0, STAT_MAX));
         }
     }
 
@@ -51,7 +46,7 @@ public class BattleStats extends AbstractStats {
         if (value < 0) {
             maxHealth.statValue = 0;
         } else {
-            maxHealth.statValue = Math.min(value, STAT_MAX);
+            maxHealth.statValue = Math.clamp(value, 0, STAT_MAX);
         }
     }
 }
