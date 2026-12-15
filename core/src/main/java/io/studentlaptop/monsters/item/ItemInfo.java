@@ -249,7 +249,7 @@ public enum ItemInfo {
             if (currentPP < maxPP - 5) {
                 IO.println(move.getName() + "'s PP restored by 5!");
             } else {
-                IO.println(move.getName() + "'s PP restored by" + (maxPP - currentPP) + "!");
+                IO.println(move.getName() + "'s PP restored by " + (maxPP - currentPP) + "!");
             }
 
             move = null;
