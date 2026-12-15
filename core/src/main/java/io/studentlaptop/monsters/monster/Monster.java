@@ -9,7 +9,7 @@ public class Monster {
     private static final int MAX_LEVEL = 100;
     private String name;
     private final Moveset moveset;
-    private int level;
+    private int level = 1;
     private Status status;
     private final Typing typing;
     private final int dexNum;
@@ -24,7 +24,7 @@ public class Monster {
     public Monster(SpeciesInfo species, int level) {
         this.species = species;
         this.statData = new StatData(this);
-        this.level = level;
+        setLevel(level);
         MonsterUtils.setCalculatedStats(this);
         this.name = species.toString();
         this.typing = species.getTyping();
@@ -51,7 +51,7 @@ public class Monster {
     }
 
     public void setLevel(int level) {
-        this.level = Math.clamp(level, 1, MAX_LEVEL);
+        this.level = Math.clamp(level, this.level, MAX_LEVEL);
         MonsterUtils.setCalculatedStats(this);
     }
 
