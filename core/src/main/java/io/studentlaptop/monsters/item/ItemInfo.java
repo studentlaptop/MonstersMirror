@@ -246,7 +246,7 @@ public enum ItemInfo {
 
             move.setPowerPoints(currentPP + 5);
 
-            if (currentPP < maxPP - 5) {
+            if (currentPP <= maxPP - 5) {
                 IO.println(move.getName() + "'s PP restored by 5!");
             } else {
                 IO.println(move.getName() + "'s PP restored by " + (maxPP - currentPP) + "!");
@@ -357,6 +357,7 @@ public enum ItemInfo {
         public void effect(Monster monster) {
                 monster.setLevel(monster.getLevel() + 1);
                 // TODO: display level up message and stat gains
+                IO.println(monster.getName() + " leveled up to " + monster.getLevel() + '!');
                 monster.evolve();
         }
     },

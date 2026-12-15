@@ -25,7 +25,7 @@ public class ItemInfoUtils {
 
         stats.set(Stat.HEALTH, currentHealth + amount);
 
-        if (currentHealth < (maxHealth - amount)) {
+        if (currentHealth <= (maxHealth - amount)) {
             IO.println(monster.getName() + " healed for " + amount + " HP!");
         } else {
             IO.println(monster.getName() + " healed for " + (maxHealth - currentHealth) + " HP!");
