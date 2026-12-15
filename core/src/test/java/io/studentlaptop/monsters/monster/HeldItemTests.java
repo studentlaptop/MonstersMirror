@@ -62,7 +62,7 @@ public class HeldItemTests {
     public void givenMonsterHoldingMysteryBerryWithAMoveAtZeroPP_WhenUseItemIsCalled_ThenRestorePPAndConsumeMysteryBerry() {
         item = ItemInfo.MYSTERY_BERRY;
         monster.setItem(item);
-        monster.getMoveset().add(MoveInfo.ABSORB.create());
+        monster.getMoveset().set(0, MoveInfo.ABSORB.create());
         Move move = monster.getMoveset().getFirst();
 
         move.setPowerPoints(0);
