@@ -131,6 +131,7 @@ public class Monster {
                 setName(species.getEvolution(this).toString());
             }
             setSpecies(species.getEvolution(this));
+            MonsterUtils.setCalculatedStats(this);
         }
     }
 
@@ -140,6 +141,7 @@ public class Monster {
                 setName(species.getEvolution(this, item).toString());
             }
             setSpecies(species.getEvolution(this, item));
+            MonsterUtils.setCalculatedStats(this);
         }
     }
 

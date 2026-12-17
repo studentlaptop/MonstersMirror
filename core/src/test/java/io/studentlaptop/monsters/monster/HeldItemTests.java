@@ -24,10 +24,9 @@ public class HeldItemTests {
     public void givenMonsterHoldingBerryWhoseHealthIsAtHalf_WhenUseItemIsCalled_ThenRestoreHealthAndConsumeBerry(){
         item = ItemInfo.BERRY;
         monster.setItem(item);
-        int health = monster.getStats().battleStats().get(Stat.HEALTH);
         int maxHealth = monster.getStats().battleStats().get(BattleStats.MaxHealth.MAX_HEALTH);
 
-        monster.getStats().battleStats().set(Stat.HEALTH, health / 2);
+        monster.getStats().battleStats().set(Stat.HEALTH, maxHealth / 2);
         monster.useItem();
         int healthAfterItemUse = monster.getStats().battleStats().get(Stat.HEALTH);
 
