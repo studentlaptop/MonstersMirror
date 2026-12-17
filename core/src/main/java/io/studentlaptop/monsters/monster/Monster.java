@@ -12,7 +12,6 @@ public class Monster {
     private int level = 1;
     private Status status;
     private final Typing typing;
-    private final int dexNum;
     private SpeciesInfo species;
     private int friendship;
     private ItemInfo item;
@@ -29,7 +28,6 @@ public class Monster {
         this.name = species.toString();
         this.typing = species.getTyping();
         this.moveset = new Moveset(/*species, level*/); // TODO: instantiate with first learnable move via MoveSet.Builder
-        this.dexNum = species.getDexNum();
         status = null;
         item = null;
         friendship = 0;
@@ -80,7 +78,7 @@ public class Monster {
     }
 
     public int getDexNum() {
-        return dexNum;
+        return species.getDexNum();
     }
 
     public SpeciesInfo getSpecies() {
@@ -121,28 +119,32 @@ public class Monster {
         this.friendship = Math.clamp(friendship, 0, MAX_FRIENDSHIP);
     }
 
-    /* check if evolvable (separate method or something. If so, put the if statements in that method)
-       then play the evolve scene.
+    /*
        if the evolution scene was not cancelled, only then call an evolve() method.
        Don't evolve during battle*/
+
+    public boolean canEvolve() {
+        return species.getEvolution(this) != null;
+    }
+
+    public boolean canEvolve(ItemInfo item) {
+        return species.getEvolution(this, item) != null;
+    }
+
     public void evolve() {
-        if (species.getEvolution(this) != null) {
-            if (name.equals(species.toString())) {
-                setName(species.getEvolution(this).toString());
-            }
-            setSpecies(species.getEvolution(this));
-            MonsterUtils.setCalculatedStats(this);
+        if (name.equals(species.toString())) {
+            setName(species.getEvolution(this).toString());
         }
+        setSpecies(species.getEvolution(this));
+        MonsterUtils.setCalculatedStats(this);
     }
 
     public void evolve(ItemInfo item) {
-        if (species.getEvolution(this, item) != null) {
-            if (name.equals(species.toString())) {
-                setName(species.getEvolution(this, item).toString());
-            }
-            setSpecies(species.getEvolution(this, item));
-            MonsterUtils.setCalculatedStats(this);
+        if (name.equals(species.toString())) {
+            setName(species.getEvolution(this, item).toString());
         }
+        setSpecies(species.getEvolution(this, item));
+        MonsterUtils.setCalculatedStats(this);
     }
 
     @Override
