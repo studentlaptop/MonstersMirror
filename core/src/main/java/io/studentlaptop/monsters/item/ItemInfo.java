@@ -1,5 +1,6 @@
 package io.studentlaptop.monsters.item;
 
+import io.studentlaptop.monsters.monster.Evolution;
 import io.studentlaptop.monsters.monster.Monster;
 import io.studentlaptop.monsters.monster.move.Move;
 import io.studentlaptop.monsters.monster.stats.BattleStats;
@@ -83,7 +84,7 @@ public enum ItemInfo {
 
         @Override
         public void effect(Monster monster) {
-            monster.evolve(this);
+            Evolution.tryEvolve(monster, this);
         }
     },
     WATER_STONE(new Builder()
@@ -95,7 +96,7 @@ public enum ItemInfo {
 
         @Override
         public void effect(Monster monster) {
-            monster.evolve(this);
+            Evolution.tryEvolve(monster, this);
         }
     },
     LIGHTNING_STONE(new Builder()
@@ -107,7 +108,7 @@ public enum ItemInfo {
 
         @Override
         public void effect(Monster monster) {
-            monster.evolve(this);
+            Evolution.tryEvolve(monster, this);
         }
     },
     GOLD_BERRY(new Builder()
@@ -355,10 +356,11 @@ public enum ItemInfo {
 
         @Override
         public void effect(Monster monster) {
-                monster.setLevel(monster.getLevel() + 1);
-                // TODO: display level up message and stat gains
-                IO.println(monster.getName() + " leveled up to " + monster.getLevel() + '!');
-                monster.evolve();
+            monster.setLevel(monster.getLevel() + 1);
+            IO.println(monster.getName() + " leveled up to " + monster.getLevel() + '!');
+            // TODO: display stat gains
+
+            Evolution.tryEvolve(monster);
         }
     },
     ;

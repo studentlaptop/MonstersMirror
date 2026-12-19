@@ -20,7 +20,7 @@ public enum SpeciesInfo {
     ) {
         @Override
         public SpeciesInfo getEvolution(Monster monster) {
-            return monster.getLevel() == 16 ? IVYSAUR : null;
+            return monster.getLevel() >= 16 ? IVYSAUR : null;
         }
     },
     IVYSAUR(new Builder()
@@ -33,7 +33,7 @@ public enum SpeciesInfo {
     ) {
         @Override
         public SpeciesInfo getEvolution(Monster monster) {
-            return monster.getLevel() == 32 ? VENUSAUR : null;
+            return monster.getLevel() >= 32 ? VENUSAUR : null;
         }
     },
     VENUSAUR(new Builder()
@@ -54,7 +54,7 @@ public enum SpeciesInfo {
     ) {
         @Override
         public SpeciesInfo getEvolution(Monster monster) {
-            return monster.getLevel() == 16 ? CHARMELEON : null;
+            return monster.getLevel() >= 16 ? CHARMELEON : null;
         }
     },
     CHARMELEON(new Builder()
@@ -67,7 +67,7 @@ public enum SpeciesInfo {
     ) {
         @Override
         public SpeciesInfo getEvolution(Monster monster) {
-            return monster.getLevel() == 36 ? CHARIZARD : null;
+            return monster.getLevel() >= 36 ? CHARIZARD : null;
         }
     },
     CHARIZARD(new Builder()
@@ -88,7 +88,7 @@ public enum SpeciesInfo {
     ) {
         @Override
         public SpeciesInfo getEvolution(Monster monster) {
-            return monster.getLevel() == 16 ? WARTORTLE : null;
+            return monster.getLevel() >= 16 ? WARTORTLE : null;
         }
     },
     WARTORTLE(new Builder()
@@ -101,7 +101,7 @@ public enum SpeciesInfo {
     ) {
         @Override
         public SpeciesInfo getEvolution(Monster monster) {
-            return monster.getLevel() == 16 ? BLASTOISE : null;
+            return monster.getLevel() >= 16 ? BLASTOISE : null;
         }
     },
     BLASTOISE(new Builder()

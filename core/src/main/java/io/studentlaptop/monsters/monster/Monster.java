@@ -6,6 +6,8 @@ import io.studentlaptop.monsters.monster.stats.*;
 import io.studentlaptop.monsters.monster.status.Status;
 
 public class Monster {
+    public static final int MAX_FRIENDSHIP = 255;
+
     private static final int MAX_LEVEL = 100;
     private String name;
     private final Moveset moveset;
@@ -18,10 +20,8 @@ public class Monster {
 
     private final StatData statData;
 
-    public static final int MAX_FRIENDSHIP = 255;
-
     public Monster(SpeciesInfo species, int level) {
-        this.species = species;
+        setSpecies(species);
         this.statData = new StatData(this);
         setLevel(level);
         MonsterUtils.setCalculatedStats(this);
@@ -86,6 +86,9 @@ public class Monster {
     }
 
     public void setSpecies(SpeciesInfo species) {
+        if (species == null) {
+            throw new NullPointerException("Species cannot be null");
+        }
         this.species = species;
     }
 
@@ -119,32 +122,12 @@ public class Monster {
         this.friendship = Math.clamp(friendship, 0, MAX_FRIENDSHIP);
     }
 
-    /*
-       if the evolution scene was not cancelled, only then call an evolve() method.
-       Don't evolve during battle*/
-
     public boolean canEvolve() {
         return species.getEvolution(this) != null;
     }
 
     public boolean canEvolve(ItemInfo item) {
         return species.getEvolution(this, item) != null;
-    }
-
-    public void evolve() {
-        if (name.equals(species.toString())) {
-            setName(species.getEvolution(this).toString());
-        }
-        setSpecies(species.getEvolution(this));
-        MonsterUtils.setCalculatedStats(this);
-    }
-
-    public void evolve(ItemInfo item) {
-        if (name.equals(species.toString())) {
-            setName(species.getEvolution(this, item).toString());
-        }
-        setSpecies(species.getEvolution(this, item));
-        MonsterUtils.setCalculatedStats(this);
     }
 
     @Override

@@ -38,7 +38,7 @@ public class ItemInfoUtils {
     }
 
     static boolean evolutionCondition(Monster monster, ItemInfo item) {
-        if (monster.getSpecies().getEvolution(monster, item) != null) {
+        if (monster.canEvolve(item)) {
             return true;
         } else {
             IO.println(monster.getName() + " can't use this.");
