@@ -1,5 +1,6 @@
 package io.studentlaptop.monsters.item;
 
+import io.studentlaptop.monsters.interfaces.LevelUp;
 import io.studentlaptop.monsters.monster.Evolution;
 import io.studentlaptop.monsters.monster.Monster;
 import io.studentlaptop.monsters.monster.move.Move;
@@ -356,11 +357,7 @@ public enum ItemInfo {
 
         @Override
         public void effect(Monster monster) {
-            monster.setLevel(monster.getLevel() + 1);
-            IO.println(monster.getName() + " leveled up to " + monster.getLevel() + '!');
-            // TODO: display stat gains
-
-            Evolution.tryEvolve(monster);
+            ItemInfoUtils.levelUp(monster);
         }
     },
     ;

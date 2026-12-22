@@ -1,13 +1,12 @@
 package io.studentlaptop.monsters.player;
 
-import io.studentlaptop.monsters.item.ItemInfo;
 import io.studentlaptop.monsters.player.party.Party;
 
 import java.util.EnumMap;
 
 public class Player {
     private final String name;
-    private final EnumMap<ItemInfo, Integer> inventory;
+    private final Inventory inventory;
     private final Party party;
     private final int TRAINER_ID;
     private final int SECRET_ID;
@@ -15,7 +14,7 @@ public class Player {
 
     public Player(String name) {
         this.name = name;
-        inventory = new EnumMap<>(ItemInfo.class);
+        inventory = new Inventory();
         party = new Party();
         TRAINER_ID = PlayerUtils.getTrainerID();
         SECRET_ID = PlayerUtils.getSecretID();
@@ -34,7 +33,7 @@ public class Player {
         return SECRET_ID;
     }
 
-    public EnumMap<ItemInfo, Integer> getInventory() {
+    public Inventory getInventory() {
         return inventory;
     }
 
@@ -44,17 +43,5 @@ public class Player {
 
     public EnumMap<Badge, Boolean> getBadges() {
         return badges;
-    }
-
-    public void putInventory(ItemInfo item) {
-        if (inventory.containsKey(item)) {
-            if (inventory.get(item) >= 99) {
-                inventory.put(item, 99);
-            } else {
-                inventory.put(item, inventory.get(item) + 1);
-            }
-        } else {
-            inventory.put(item, 1);
-        }
     }
 }

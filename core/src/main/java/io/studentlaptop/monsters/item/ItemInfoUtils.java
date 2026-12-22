@@ -1,5 +1,7 @@
 package io.studentlaptop.monsters.item;
 
+import io.studentlaptop.monsters.interfaces.LevelUp;
+import io.studentlaptop.monsters.monster.Evolution;
 import io.studentlaptop.monsters.monster.Monster;
 import io.studentlaptop.monsters.monster.stats.BattleStats;
 import io.studentlaptop.monsters.monster.stats.Stat;
@@ -45,4 +47,15 @@ public class ItemInfoUtils {
             return false;
         }
     }
+
+    static void levelUp(Monster monster) {
+        ItemInfoUtils.LEVEL_UP.levelUp(monster);
+    }
+
+    private static final LevelUp LEVEL_UP = (Monster monster) -> {
+        monster.setLevel(monster.getLevel() + 1);
+        IO.println(monster.getName() + " leveled up to " + monster.getLevel() + '!');
+        // TODO: display stat gains
+        Evolution.tryEvolve(monster);
+    };
 }

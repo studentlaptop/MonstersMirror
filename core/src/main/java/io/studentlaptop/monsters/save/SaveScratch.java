@@ -22,11 +22,11 @@ public class SaveScratch {
         Player player = new Player("Noah");
         player.getParty().set(0, new Monster(SpeciesInfo.ABRA, 1));
         player.getParty().add(new Monster(SpeciesInfo.EEVEE, 1));
-        player.putInventory(ItemInfo.FIRE_STONE);
-        player.putInventory(ItemInfo.FIRE_STONE);
-        player.putInventory(ItemInfo.WATER_STONE);
+        player.getInventory().put(ItemInfo.FIRE_STONE);
+        player.getInventory().put(ItemInfo.FIRE_STONE);
+        player.getInventory().put(ItemInfo.WATER_STONE);
 
-        if (player.getInventory().containsKey(ItemInfo.FIRE_STONE)) {
+        if (player.getInventory().containsItem(ItemInfo.FIRE_STONE)) {
             ItemInfo.FIRE_STONE.effect(player.getParty().get(1));
         }
 
