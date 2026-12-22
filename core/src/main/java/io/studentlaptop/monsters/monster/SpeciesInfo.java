@@ -19,8 +19,13 @@ public enum SpeciesInfo {
             .baseSpecialAttack(65)
     ) {
         @Override
+        public boolean evolutionCondition(Monster monster) {
+            return monster.getLevel() >= 16;
+        }
+
+        @Override
         public SpeciesInfo getEvolution(Monster monster) {
-            return monster.getLevel() >= 16 ? IVYSAUR : null;
+            return IVYSAUR;
         }
     },
     IVYSAUR(new Builder()
@@ -32,8 +37,13 @@ public enum SpeciesInfo {
             .baseSpecialAttack(80)
     ) {
         @Override
+        public boolean evolutionCondition(Monster monster) {
+            return monster.getLevel() >= 32;
+        }
+
+        @Override
         public SpeciesInfo getEvolution(Monster monster) {
-            return monster.getLevel() >= 32 ? VENUSAUR : null;
+            return VENUSAUR;
         }
     },
     VENUSAUR(new Builder()
@@ -53,8 +63,13 @@ public enum SpeciesInfo {
             .baseSpecialAttack(50)
     ) {
         @Override
+        public boolean evolutionCondition(Monster monster) {
+            return monster.getLevel() >= 16;
+        }
+
+        @Override
         public SpeciesInfo getEvolution(Monster monster) {
-            return monster.getLevel() >= 16 ? CHARMELEON : null;
+            return CHARMELEON;
         }
     },
     CHARMELEON(new Builder()
@@ -66,8 +81,13 @@ public enum SpeciesInfo {
             .baseSpecialAttack(65)
     ) {
         @Override
+        public boolean evolutionCondition(Monster monster) {
+            return monster.getLevel() >= 36;
+        }
+
+        @Override
         public SpeciesInfo getEvolution(Monster monster) {
-            return monster.getLevel() >= 36 ? CHARIZARD : null;
+            return CHARIZARD;
         }
     },
     CHARIZARD(new Builder()
@@ -87,8 +107,13 @@ public enum SpeciesInfo {
             .baseSpecialAttack(50)
     ) {
         @Override
+        public boolean evolutionCondition(Monster monster) {
+            return monster.getLevel() >= 16;
+        }
+
+        @Override
         public SpeciesInfo getEvolution(Monster monster) {
-            return monster.getLevel() >= 16 ? WARTORTLE : null;
+            return WARTORTLE;
         }
     },
     WARTORTLE(new Builder()
@@ -100,8 +125,13 @@ public enum SpeciesInfo {
             .baseSpecialAttack(65)
     ) {
         @Override
+        public boolean evolutionCondition(Monster monster) {
+            return monster.getLevel() >= 36;
+        }
+
+        @Override
         public SpeciesInfo getEvolution(Monster monster) {
-            return monster.getLevel() >= 16 ? BLASTOISE : null;
+            return BLASTOISE;
         }
     },
     BLASTOISE(new Builder()
@@ -572,19 +602,31 @@ public enum SpeciesInfo {
             .baseHealth(55)
     ) {
         @Override
-        public SpeciesInfo getEvolution(Monster monster) {
-            if (monster.getFriendship() >= FRIENDSHIP_REQ) {
-                if (LocalTime.now().isAfter(LocalTime.of(3, 59, 59))
-                        && LocalTime.now().isBefore(LocalTime.of(20, 0, 0))) {
-                    return null; // espeon
-                }
+        public boolean evolutionCondition(Monster monster) {
+            return monster.getFriendship() >= FRIENDSHIP_REQ;
+        }
 
-                if (LocalTime.now().isAfter(LocalTime.of(19, 59, 59))
-                        && LocalTime.now().isBefore(LocalTime.of(4, 0, 0))) {
-                    return null; // umbreon
-                }
+        @Override
+        public boolean evolutionCondition(ItemInfo item) {
+            return switch(item) {
+                case FIRE_STONE, LIGHTNING_STONE, WATER_STONE -> true;
+                default -> false;
+            };
+        }
+
+        @Override
+        public SpeciesInfo getEvolution(Monster monster) {
+            if (LocalTime.now().isAfter(LocalTime.of(3, 59, 59))
+                && LocalTime.now().isBefore(LocalTime.of(20, 0, 0))) {
+                return EEVEE; // espeon
             }
-            return null;
+
+            if (LocalTime.now().isAfter(LocalTime.of(19, 59, 59))
+                && LocalTime.now().isBefore(LocalTime.of(4, 0, 0))) {
+                return EEVEE; // umbreon
+            }
+
+            throw new IllegalStateException("Something went wrong while evolving Eevee");
         }
 
         @Override
@@ -593,7 +635,7 @@ public enum SpeciesInfo {
                 case FIRE_STONE -> FLAREON;
                 case WATER_STONE -> VAPOREON;
                 case LIGHTNING_STONE -> JOLTEON;
-                default -> null;
+                default -> throw new IllegalStateException("Something went wrong while evolving Eevee");
             };
         }
     },
@@ -675,14 +717,21 @@ public enum SpeciesInfo {
         return baseStats.getOrDefault(stat, 1);
     }
 
+    public boolean evolutionCondition(Monster monster) {
+        return false;
+    }
+
+    public boolean evolutionCondition(ItemInfo item) {
+        return false;
+    }
+
     public SpeciesInfo getEvolution(Monster monster) {
-        return null;
+        throw new UnsupportedOperationException();
     }
 
     public SpeciesInfo getEvolution(Monster monster, ItemInfo item) {
-        return null;
+        throw new UnsupportedOperationException();
     }
-
 
     private static class Builder {
         private Typing typing;

@@ -123,11 +123,11 @@ public class Monster {
     }
 
     public boolean canEvolve() {
-        return species.getEvolution(this) != null;
+        return species.evolutionCondition(this);
     }
 
     public boolean canEvolve(ItemInfo item) {
-        return species.getEvolution(this, item) != null;
+        return species.evolutionCondition(item);
     }
 
     @Override
