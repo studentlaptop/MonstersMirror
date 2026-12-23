@@ -4,6 +4,9 @@ import io.studentlaptop.monsters.item.ItemInfo;
 import io.studentlaptop.monsters.monster.moveset.Moveset;
 import io.studentlaptop.monsters.monster.stats.*;
 import io.studentlaptop.monsters.monster.status.Status;
+import org.jspecify.annotations.NonNull;
+
+import java.util.Objects;
 
 public class Monster {
     public static final int MAX_FRIENDSHIP = 255;
@@ -85,11 +88,8 @@ public class Monster {
         return species;
     }
 
-    public void setSpecies(SpeciesInfo species) {
-        if (species == null) {
-            throw new NullPointerException("Species cannot be null");
-        }
-        this.species = species;
+    void setSpecies(SpeciesInfo species) {
+        this.species = Objects.requireNonNull(species, "Species cannot be null");
     }
 
     public ItemInfo getItem() {
