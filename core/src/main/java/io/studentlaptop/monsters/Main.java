@@ -6,6 +6,8 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
 import io.studentlaptop.monsters.save.SaveScratch;
 
+import java.io.IOException;
+
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class Main extends ApplicationAdapter {
     private SpriteBatch batch;
@@ -20,9 +22,8 @@ public class Main extends ApplicationAdapter {
         image = new Texture("libgdx.png");
 
         try {
-            SaveScratch.main(); //TODO: fix StackOverflowError that occurs upon json serialization (writeString call in SaveScratch.java)
-
-        } catch (StackOverflowError e) {
+            SaveScratch.main();
+        } catch (RuntimeException | Error e) {
             e.printStackTrace();
         }
     }

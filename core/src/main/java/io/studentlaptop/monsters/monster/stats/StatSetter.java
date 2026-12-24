@@ -4,18 +4,22 @@ import static io.studentlaptop.monsters.monster.stats.BattleStats.MaxHealth.MAX_
 import static io.studentlaptop.monsters.monster.stats.Stat.*;
 
 public class StatSetter {
-    private final StatData statData;
     private AbstractStats stats;
+    private final BattleStats battleStats;
+    private final EffortValues EVs;
+    private final IndividualValues IVs;
 
     StatSetter(StatData statData) {
-        this.statData = statData;
+        battleStats = statData.battleStats();
+        EVs = statData.EVs();
+        IVs = statData.IVs();
     }
 
     void statsToSet(StatType statType) {
         switch (statType) {
-            case BATTLE_STATS -> stats = statData.battleStats();
-            case EV -> stats = statData.EVs();
-            case IV -> stats = statData.IVs();
+            case BATTLE_STATS -> stats = battleStats;
+            case EV -> stats = EVs;
+            case IV -> stats = IVs;
             default -> throw new IllegalArgumentException("Unknown StatType " + statType);
         }
     }
@@ -35,8 +39,8 @@ public class StatSetter {
     }
 
     public StatSetter health(int health) {
-        if (stats instanceof BattleStats battleStats) {
-            battleStats.set(MAX_HEALTH, health);
+        if (stats instanceof BattleStats bStats) {
+            bStats.set(MAX_HEALTH, health);
         }
         stats.set(HEALTH, health);
         return this;
