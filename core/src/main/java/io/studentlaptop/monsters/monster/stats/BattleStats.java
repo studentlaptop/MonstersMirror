@@ -7,15 +7,10 @@ import static io.studentlaptop.monsters.monster.stats.Stat.*;
 
 public class BattleStats extends AbstractStats {
     private static final int STAT_MAX = 999;
-    private final MaxHealth maxHealth;
+    private int maxHealth;
 
     public enum MaxHealth {
-        MAX_HEALTH(0);
-
-        int statValue;
-        MaxHealth(int statValue) {
-            this.statValue = statValue;
-        }
+        MAX_HEALTH
     }
 
     BattleStats(Monster monster) {
@@ -25,28 +20,23 @@ public class BattleStats extends AbstractStats {
             stats.put(stat, monster.getSpecies().getBaseStat(stat));
         }
 
-        maxHealth = MAX_HEALTH;
-        maxHealth.statValue = this.get(HEALTH);
+        this.maxHealth = this.get(HEALTH);
     }
 
     @Override
     public void set(Stat stat, int value) {
         if (stat == HEALTH) {
-            stats.put(stat, Math.clamp(value, 0, maxHealth.statValue));
+            stats.put(stat, Math.clamp(value, 0, this.maxHealth));
         } else {
             stats.put(stat, Math.clamp(value, 0, STAT_MAX));
         }
     }
 
-    public int get(MaxHealth maxHealth) {
-        return maxHealth.statValue;
+    public int get(MaxHealth maxHealthEnum) {
+        return this.maxHealth;
     }
 
-    public void set(MaxHealth maxHealth, int value) {
-        if (value < 0) {
-            maxHealth.statValue = 0;
-        } else {
-            maxHealth.statValue = Math.clamp(value, 0, STAT_MAX);
-        }
+    public void set(MaxHealth maxHealthEnum, int value) {
+        this.maxHealth = Math.clamp(value, 0, STAT_MAX);
     }
 }
