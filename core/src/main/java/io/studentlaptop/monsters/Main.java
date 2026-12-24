@@ -19,7 +19,12 @@ public class Main extends ApplicationAdapter {
         batch = new SpriteBatch();
         image = new Texture("libgdx.png");
 
-        //SaveScratch.main(); TODO: fix StackOverflowError that occurs upon json serialization (writeString call in SaveScratch.java)
+        try {
+            SaveScratch.main(); //TODO: fix StackOverflowError that occurs upon json serialization (writeString call in SaveScratch.java)
+
+        } catch (StackOverflowError e) {
+            e.printStackTrace();
+        }
     }
 
     @Override

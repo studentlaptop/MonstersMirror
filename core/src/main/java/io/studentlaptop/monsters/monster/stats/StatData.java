@@ -12,7 +12,8 @@ public class StatData {
         battleStats = new BattleStats(monster);
         EVs = new EffortValues();
         IVs = new IndividualValues();
-        setter = new StatSetter(this);
+        //setter = new StatSetter(this); // TODO: fix stackOverflow from initializing StatSetter
+        setter = null;
     }
 
     public BattleStats battleStats() {
