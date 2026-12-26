@@ -6,7 +6,7 @@ import io.studentlaptop.monsters.monster.move.MoveInfo;
 import java.util.*;
 
 public class Moveset extends AbstractList<Move> {
-    public static final int REQ_LENGTH = 4;
+    private static final int REQ_LENGTH = 4;
     private final Move[] moves;
 
     public Moveset() {

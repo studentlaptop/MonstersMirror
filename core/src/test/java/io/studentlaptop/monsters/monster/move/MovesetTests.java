@@ -8,6 +8,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class MovesetTests {
+    private static final int REQ_LENGTH = 4;
     @Test
     public void constructMoveSetWithBuilder() {
         Moveset builderMoveset = new Moveset.Builder(MoveInfo.DOUBLE_KICK).second(MoveInfo.SLAM).build();
@@ -18,7 +19,7 @@ public class MovesetTests {
         assertNull(builderMoveset.getThird());
         assertNull(builderMoveset.getFourth());
 
-        assertEquals(Moveset.REQ_LENGTH, builderMoveset.size());
+        assertEquals(REQ_LENGTH, builderMoveset.size());
     }
 
     @Test
