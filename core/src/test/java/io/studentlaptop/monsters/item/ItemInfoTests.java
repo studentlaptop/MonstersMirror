@@ -1,7 +1,7 @@
 package io.studentlaptop.monsters.item;
 
 import io.studentlaptop.monsters.monster.Monster;
-import io.studentlaptop.monsters.monster.SpeciesInfo;
+import io.studentlaptop.monsters.monster.species.SpeciesInfo;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

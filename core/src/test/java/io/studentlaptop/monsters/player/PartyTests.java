@@ -1,7 +1,7 @@
 package io.studentlaptop.monsters.player;
 
 import io.studentlaptop.monsters.monster.Monster;
-import io.studentlaptop.monsters.monster.SpeciesInfo;
+import io.studentlaptop.monsters.monster.species.SpeciesInfo;
 import io.studentlaptop.monsters.player.party.Party;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

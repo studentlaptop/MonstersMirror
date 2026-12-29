@@ -1,6 +1,10 @@
-package io.studentlaptop.monsters.monster;
+package io.studentlaptop.monsters.monster.species;
 
 import io.studentlaptop.monsters.item.ItemInfo;
+import io.studentlaptop.monsters.monster.Monster;
+import io.studentlaptop.monsters.monster.Type;
+import io.studentlaptop.monsters.monster.Typing;
+import io.studentlaptop.monsters.monster.species.learnset.Learnset;
 import io.studentlaptop.monsters.monster.stats.Stat;
 
 import java.time.LocalTime;
@@ -699,10 +703,12 @@ public enum SpeciesInfo {
     private static final int FRIENDSHIP_REQ = MAX_FRIENDSHIP - 35;
     private final Typing typing;
     private final EnumMap<Stat, Integer> baseStats;
+    private final Learnset learnset;
 
     SpeciesInfo(Builder builder) {
         this.typing = builder.typing;
         this.baseStats = builder.baseStats;
+        this.learnset = Learnset.valueOf(name() + "_MOVES");
     }
 
     public int getDexNum() {
@@ -731,6 +737,10 @@ public enum SpeciesInfo {
 
     public SpeciesInfo getEvolution(Monster monster, ItemInfo item) {
         throw new UnsupportedOperationException();
+    }
+
+    public Learnset getLearnset() {
+        return learnset;
     }
 
     private static class Builder {

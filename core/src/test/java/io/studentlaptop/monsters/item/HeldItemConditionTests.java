@@ -1,7 +1,7 @@
 package io.studentlaptop.monsters.item;
 
 import io.studentlaptop.monsters.monster.Monster;
-import io.studentlaptop.monsters.monster.SpeciesInfo;
+import io.studentlaptop.monsters.monster.species.SpeciesInfo;
 import io.studentlaptop.monsters.monster.move.Move;
 import io.studentlaptop.monsters.monster.move.MoveInfo;
 import io.studentlaptop.monsters.monster.stats.Stat;

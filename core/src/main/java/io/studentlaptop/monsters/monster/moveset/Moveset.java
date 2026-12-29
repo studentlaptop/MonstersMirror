@@ -2,15 +2,20 @@ package io.studentlaptop.monsters.monster.moveset;
 
 import io.studentlaptop.monsters.monster.move.Move;
 import io.studentlaptop.monsters.monster.move.MoveInfo;
+import io.studentlaptop.monsters.monster.species.SpeciesInfo;
 
 import java.util.*;
 
 public class Moveset extends AbstractList<Move> {
-    private static final int REQ_LENGTH = 4;
+    static final int REQ_LENGTH = 4;
     private final Move[] moves;
 
     public Moveset() {
         this.moves = new Move[REQ_LENGTH];
+    }
+
+    public Moveset(SpeciesInfo species, int level) {
+        this.moves = MovesetUtils.initMoves(species, level).moves;
     }
 
     public Moveset(Builder builder) {
@@ -131,17 +136,23 @@ public class Moveset extends AbstractList<Move> {
         if (obj instanceof Move || obj == null) {
             return super.contains(obj);
         }
-        if (obj instanceof MoveInfo) {
-            for (Move move : moves) {
-                if (move == null) {
-                    continue;
-                }
-                if (move.getInfo().equals(obj)) {
-                    return true;
-                }
+        throw new ClassCastException(obj.toString() + " is not a Move");
+    }
+
+    public boolean contains(MoveInfo moveInfo) {
+        if (moveInfo == null) {
+            return super.contains(null);
+        }
+
+        for (Move move : moves) {
+            if (move == null) {
+                continue;
+            }
+            if (move.getInfo().equals(moveInfo)) {
+                return true;
             }
         }
-        throw new ClassCastException(obj.toString() + " is not a Move");
+        return false;
     }
 
     public static class Builder {

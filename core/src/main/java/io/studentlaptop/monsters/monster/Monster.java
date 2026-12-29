@@ -2,9 +2,9 @@ package io.studentlaptop.monsters.monster;
 
 import io.studentlaptop.monsters.item.ItemInfo;
 import io.studentlaptop.monsters.monster.moveset.Moveset;
+import io.studentlaptop.monsters.monster.species.SpeciesInfo;
 import io.studentlaptop.monsters.monster.stats.*;
 import io.studentlaptop.monsters.monster.status.Status;
-import org.jspecify.annotations.NonNull;
 
 import java.util.Objects;
 
@@ -30,7 +30,7 @@ public class Monster {
         MonsterUtils.setCalculatedStats(this);
         this.name = species.toString();
         this.typing = species.getTyping();
-        this.moveset = new Moveset(/*species, level*/); // TODO: instantiate with first learnable move via MoveSet.Builder
+        this.moveset = new Moveset(getSpecies(), getLevel());
         status = null;
         item = null;
         friendship = 0;
