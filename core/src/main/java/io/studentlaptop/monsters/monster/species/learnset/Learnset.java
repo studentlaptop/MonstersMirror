@@ -3,6 +3,7 @@ package io.studentlaptop.monsters.monster.species.learnset;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.IntMap;
 import com.badlogic.gdx.utils.Json;
 import io.studentlaptop.monsters.item.ItemInfo;
 import io.studentlaptop.monsters.monster.move.MoveInfo;
@@ -12,8 +13,6 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.*;
-
-import static io.studentlaptop.monsters.monster.move.MoveInfo.*;
 
 public enum Learnset {
     BULBASAUR_MOVES,
@@ -169,19 +168,27 @@ public enum Learnset {
     MEW_MOVES,
     ;
 
-    TreeMap<Integer, MoveInfo[]> levelUpLearnset;
-    final EnumMap<ItemInfo, MoveInfo> tmAndHmLearnset;
+    private static final Array<TreeMap<Integer, MoveInfo[]>> jsonLevelUpLearnsets = getJsonLevelUpLearnsets();
+    public static final Learnset[] values = Learnset.values();
+
+    static {
+        for (Learnset learnset : values) {
+            initLevelUpLearnset(learnset);
+        }
+    }
+    private final TreeMap<Integer, MoveInfo[]> levelUpLearnset;
+    private final EnumMap<ItemInfo, MoveInfo> tmAndHmLearnset;
+
     Learnset() {
         levelUpLearnset = new TreeMap<>();
         tmAndHmLearnset = new EnumMap<>(ItemInfo.class);
-        initLevelUpLearnsetFromJson();
     }
 
     public TreeMap<Integer, MoveInfo[]> getLevelUpLearnset() {
         return levelUpLearnset;
     }
 
-    Array<TreeMap<Integer, MoveInfo[]>> getLevelUpLearnsetsFromJson() {
+    private static Array<TreeMap<Integer, MoveInfo[]>> getJsonLevelUpLearnsets() {
         Json json = new Json();
         FileHandle levelUpJson;
 
@@ -192,38 +199,38 @@ public enum Learnset {
             levelUpJson = new FileHandle(new File(Path.of("core/src/main/java/io/studentlaptop/monsters/monster/species/learnset/learnset.json").toAbsolutePath().toString()));
         }
 
-        Array<TreeMap<Integer, MoveInfo[]>> learnsets = new Array<>();
+        Array<TreeMap<Integer, MoveInfo[]>> jsonLearnsets = new Array<>();
 
         try (var reader = new BufferedReader(levelUpJson.reader("UTF-8"))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 if (!line.trim().isEmpty() && !line.startsWith("//") && !line.startsWith("{}")) {
-                    HashMap<String, Array<String>> tmp = json.fromJson(HashMap.class, line);
+                    @SuppressWarnings("unchecked")
+                    IntMap<Array<String>> data = json.fromJson(IntMap.class, line);
                     TreeMap<Integer, MoveInfo[]> learnset = new TreeMap<>();
 
-                    for (var entry : tmp.entrySet()) {
-                        int newKey = Integer.parseInt(entry.getKey());
-                        var oldValue = entry.getValue();
+                    for (var entry : data.entries()) {
+                        int key = entry.key;
+                        Array<String> oldValue = entry.value;
                         MoveInfo[] newValue = new MoveInfo[oldValue.size];
 
                         for (int i = 0; i < newValue.length; i++) {
                             newValue[i] = MoveInfo.valueOf(oldValue.get(i));
                         }
-                        learnset.put(newKey, newValue);
+                        learnset.put(key, newValue);
                     }
-                    learnsets.add(learnset);
+                    jsonLearnsets.add(learnset);
                 }
             }
         } catch (IOException e) {
             Gdx.app.error("JsonParser", "Error reading level up learnset file", e);
         }
-        return learnsets;
+        return jsonLearnsets;
     }
 
-    void initLevelUpLearnsetFromJson() {
-        var learnsets = getLevelUpLearnsetsFromJson();
+    private static void initLevelUpLearnset(Learnset learnsetEnum) {
         try {
-            levelUpLearnset = learnsets.get(ordinal());
+            learnsetEnum.levelUpLearnset.putAll(jsonLevelUpLearnsets.get(learnsetEnum.ordinal()));
         } catch (IndexOutOfBoundsException | NullPointerException e) {
             System.err.println("Learnset may not be written in learnset.json");
         }
