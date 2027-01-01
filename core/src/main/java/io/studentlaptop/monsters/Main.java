@@ -4,6 +4,9 @@ import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
+import io.studentlaptop.monsters.monster.species.SpeciesInfo;
+import io.studentlaptop.monsters.monster.species.basestats.BaseStats;
+import io.studentlaptop.monsters.monster.stats.Stat;
 import io.studentlaptop.monsters.save.SaveScratch;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */

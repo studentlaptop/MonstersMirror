@@ -4,23 +4,17 @@ import io.studentlaptop.monsters.item.ItemInfo;
 import io.studentlaptop.monsters.monster.Monster;
 import io.studentlaptop.monsters.monster.Type;
 import io.studentlaptop.monsters.monster.Typing;
+import io.studentlaptop.monsters.monster.species.basestats.BaseStats;
 import io.studentlaptop.monsters.monster.species.learnset.Learnset;
 import io.studentlaptop.monsters.monster.stats.Stat;
 
 import java.time.LocalTime;
-import java.util.EnumMap;
 
 import static io.studentlaptop.monsters.monster.Monster.MAX_FRIENDSHIP;
-import static io.studentlaptop.monsters.monster.stats.Stat.*;
 
 public enum SpeciesInfo {
     BULBASAUR(new Builder()
             .typing(Type.GRASS, Type.POISON)
-            .baseHealth(45)
-            .baseAttack(49)
-            .baseDefense(49)
-            .baseSpeed(45)
-            .baseSpecialAttack(65)
     ) {
         @Override
         public boolean evolutionCondition(Monster monster) {
@@ -34,11 +28,6 @@ public enum SpeciesInfo {
     },
     IVYSAUR(new Builder()
             .typing(Type.GRASS, Type.POISON)
-            .baseHealth(60)
-            .baseAttack(62)
-            .baseDefense(63)
-            .baseSpeed(60)
-            .baseSpecialAttack(80)
     ) {
         @Override
         public boolean evolutionCondition(Monster monster) {
@@ -52,19 +41,9 @@ public enum SpeciesInfo {
     },
     VENUSAUR(new Builder()
             .typing(Type.GRASS, Type.POISON)
-            .baseHealth(80)
-            .baseAttack(82)
-            .baseDefense(83)
-            .baseSpeed(80)
-            .baseSpecialAttack(100)
     ),
     CHARMANDER(new Builder()
             .typing(Type.FIRE)
-            .baseHealth(39)
-            .baseAttack(52)
-            .baseDefense(43)
-            .baseSpeed(65)
-            .baseSpecialAttack(50)
     ) {
         @Override
         public boolean evolutionCondition(Monster monster) {
@@ -78,11 +57,6 @@ public enum SpeciesInfo {
     },
     CHARMELEON(new Builder()
             .typing(Type.FIRE)
-            .baseHealth(58)
-            .baseAttack(64)
-            .baseDefense(58)
-            .baseSpeed(80)
-            .baseSpecialAttack(65)
     ) {
         @Override
         public boolean evolutionCondition(Monster monster) {
@@ -96,19 +70,9 @@ public enum SpeciesInfo {
     },
     CHARIZARD(new Builder()
             .typing(Type.FIRE, Type.FLYING)
-            .baseHealth(78)
-            .baseAttack(84)
-            .baseDefense(78)
-            .baseSpeed(100)
-            .baseSpecialAttack(85)
     ),
     SQUIRTLE(new Builder()
             .typing(Type.WATER)
-            .baseHealth(44)
-            .baseAttack(48)
-            .baseDefense(65)
-            .baseSpeed(43)
-            .baseSpecialAttack(50)
     ) {
         @Override
         public boolean evolutionCondition(Monster monster) {
@@ -122,11 +86,6 @@ public enum SpeciesInfo {
     },
     WARTORTLE(new Builder()
             .typing(Type.WATER)
-            .baseHealth(59)
-            .baseAttack(63)
-            .baseDefense(80)
-            .baseSpeed(58)
-            .baseSpecialAttack(65)
     ) {
         @Override
         public boolean evolutionCondition(Monster monster) {
@@ -140,148 +99,58 @@ public enum SpeciesInfo {
     },
     BLASTOISE(new Builder()
             .typing(Type.WATER)
-            .baseHealth(79)
-            .baseAttack(83)
-            .baseDefense(100)
-            .baseSpeed(78)
-            .baseSpecialAttack(85)
     ),
     CATERPIE(new Builder()
             .typing(Type.BUG)
-            .baseHealth(45)
-            .baseAttack(30)
-            .baseDefense(35)
-            .baseSpeed(45)
-            .baseSpecialAttack(20)
     ),
     METAPOD(new Builder()
             .typing(Type.BUG)
-            .baseHealth(50)
-            .baseAttack(20)
-            .baseDefense(55)
-            .baseSpeed(30)
-            .baseSpecialAttack(25)
     ),
     BUTTERFREE(new Builder()
             .typing(Type.BUG, Type.FLYING)
-            .baseHealth(60)
-            .baseAttack(45)
-            .baseDefense(50)
-            .baseSpeed(70)
-            .baseSpecialAttack(80)
     ),
     WEEDLE(new Builder()
             .typing(Type.BUG, Type.POISON)
-            .baseHealth(40)
-            .baseAttack(35)
-            .baseDefense(30)
-            .baseSpeed(50)
-            .baseSpecialAttack(20)
     ),
     KAKUNA(new Builder()
             .typing(Type.BUG, Type.POISON)
-            .baseHealth(45)
-            .baseAttack(25)
-            .baseDefense(50)
-            .baseSpeed(35)
-            .baseSpecialAttack(25)
     ),
     BEEDRILL(new Builder()
             .typing(Type.BUG, Type.POISON)
-            .baseHealth(65)
-            .baseAttack(80)
-            .baseDefense(40)
-            .baseSpeed(75)
-            .baseSpecialAttack(45)
     ),
     PIDGEY(new Builder()
             .typing(Type.NORMAL, Type.FLYING)
-            .baseHealth(40)
-            .baseAttack(45)
-            .baseDefense(40)
-            .baseSpeed(56)
-            .baseSpecialAttack(35)
     ),
     PIDGEOTTO(new Builder()
             .typing(Type.NORMAL, Type.FLYING)
-            .baseHealth(63)
-            .baseAttack(60)
-            .baseDefense(55)
-            .baseSpeed(71)
-            .baseSpecialAttack(50)
     ),
     PIDGEOT(new Builder()
             .typing(Type.NORMAL, Type.FLYING)
-            .baseHealth(83)
-            .baseAttack(80)
-            .baseDefense(75)
-            .baseSpeed(91)
-            .baseSpecialAttack(70)
     ),
     RATTATA(new Builder()
             .typing(Type.NORMAL)
-            .baseHealth(30)
-            .baseAttack(56)
-            .baseDefense(35)
-            .baseSpeed(72)
-            .baseSpecialAttack(25)
     ),
     RATICATE(new Builder()
             .typing(Type.NORMAL)
-            .baseHealth(55)
-            .baseAttack(81)
-            .baseDefense(60)
-            .baseSpeed(97)
-            .baseSpecialAttack(50)
     ),
     SPEAROW(new Builder()
             .typing(Type.NORMAL, Type.FLYING)
-            .baseHealth(40)
-            .baseAttack(60)
-            .baseDefense(30)
-            .baseSpeed(70)
-            .baseSpecialAttack(31)
 
     ),
     FEAROW(new Builder()
             .typing(Type.NORMAL, Type.FLYING)
-            .baseHealth(65)
-            .baseAttack(90)
-            .baseDefense(65)
-            .baseSpeed(100)
-            .baseSpecialAttack(61)
     ),
     EKANS(new Builder()
             .typing(Type.POISON)
-            .baseHealth(35)
-            .baseAttack(60)
-            .baseDefense(44)
-            .baseSpeed(55)
-            .baseSpecialAttack(40)
     ),
     ARBOK(new Builder()
             .typing(Type.POISON)
-            .baseHealth(60)
-            .baseAttack(85)
-            .baseDefense(69)
-            .baseSpeed(80)
-            .baseSpecialAttack(65)
     ),
     PIKACHU(new Builder()
             .typing(Type.ELECTRIC)
-            .baseHealth(35)
-            .baseAttack(55)
-            .baseDefense(30)
-            .baseSpeed(90)
-            .baseSpecialAttack(50)
     ),
     RAICHU(new Builder()
             .typing(Type.ELECTRIC)
-            .baseHealth(60)
-            .baseAttack(90)
-            .baseDefense(55)
-            .baseSpeed(100)
-            .baseSpecialAttack(90)
     ),
     SANDSHREW(new Builder()
             .typing(Type.GROUND)
@@ -603,7 +472,6 @@ public enum SpeciesInfo {
     ),
     EEVEE(new Builder()
             .typing(Type.NORMAL)
-            .baseHealth(55)
     ) {
         @Override
         public boolean evolutionCondition(Monster monster) {
@@ -651,7 +519,6 @@ public enum SpeciesInfo {
     ),
     FLAREON(new Builder()
             .typing(Type.FIRE)
-            .baseHealth(65)
     ),
     PORYGON(new Builder()
             .typing(Type.NORMAL)
@@ -702,12 +569,12 @@ public enum SpeciesInfo {
 
     private static final int FRIENDSHIP_REQ = MAX_FRIENDSHIP - 35;
     private final Typing typing;
-    private final EnumMap<Stat, Integer> baseStats;
     private final Learnset learnset;
+    private final BaseStats baseStats;
 
     SpeciesInfo(Builder builder) {
         this.typing = builder.typing;
-        this.baseStats = builder.baseStats;
+        this.baseStats = BaseStats.valueOf(name() + "_BASE_STATS");
         this.learnset = Learnset.valueOf(name() + "_MOVES");
     }
 
@@ -720,7 +587,7 @@ public enum SpeciesInfo {
     }
 
     public int getBaseStat(Stat stat) {
-        return baseStats.getOrDefault(stat, 1);
+        return baseStats.getBaseStats().get(stat);
     }
 
     public boolean evolutionCondition(Monster monster) {
@@ -745,7 +612,6 @@ public enum SpeciesInfo {
 
     private static class Builder {
         private Typing typing;
-        private final EnumMap<Stat, Integer> baseStats = new EnumMap<>(Stat.class);
 
         private Builder typing(Type type) {
             this.typing = new Typing(type);
@@ -754,36 +620,6 @@ public enum SpeciesInfo {
 
         private Builder typing(Type firstType, Type secondType) {
             this.typing = new Typing(firstType, secondType);
-            return this;
-        }
-
-        private Builder baseHealth(Integer health) {
-            this.baseStats.put(HEALTH, health);
-            return this;
-        }
-
-        private Builder baseAttack(Integer attack) {
-            this.baseStats.put(ATTACK, attack);
-            return this;
-        }
-
-        private Builder baseDefense(Integer defense) {
-            this.baseStats.put(DEFENSE, defense);
-            return this;
-        }
-
-        private Builder baseSpeed(Integer speed) {
-            this.baseStats.put(SPEED, speed);
-            return this;
-        }
-
-        private Builder baseSpecialAttack(Integer specialAttack) {
-            this.baseStats.put(SPECIAL_ATTACK, specialAttack);
-            return this;
-        }
-
-        private Builder baseSpecialDefense(Integer specialDefense) {
-            this.baseStats.put(SPECIAL_DEFENSE, specialDefense);
             return this;
         }
     }
